@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="create, color palette, palette">
+    <meta http-equiv="X-UA-Compatible">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="responsive.css" type="text/css">
+    <link rel="icon" href="color images/palette logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Color palettes</title>
+</head>
+<body>
+    <div id="original-page">
+        <div class="landing-page">
+           <header>
+              <div class="burger-menu">
+                 <button type="button" id="burger">☰</button>
+                 <nav class="navbar">
+                    <button type="button" id="closeSide"><i class="fa-solid fa-xmark"></i></button>
+                    <a class="nav-link" href="#" data-link="my-palette" ><i class="fa-solid fa-palette"></i> My Palettes</a>
+                    <a class="nav-link" href="#" data-link="explore"><i class="fa-solid fa-compass"></i> Explore</a>
+                    <a class="nav-link active" href="#" data-link="home"><i class="fa-solid fa-house"></i> Home</a>
+                 </nav>
+              </div>
+              <div class="logo">
+                 <h2><span>Color</span> Studio</h2>
+              </div>
+           </header>
+           <main id="landing-main">
+              <div class="circle one"></div>
+              <div class="circle two"></div>
+              <section id="home">
+                 <div class="home-box">
+                    <div class="home-tool">
+                        <p>Color tools for generate</p>
+                    </div>
+                    <h1>Create <br>beautiful color palettes</h1>
+                    <div class="search">
+                        <input type="search" id="searchInput" name="search" placeholder="colors/sunset/ocean ..">
+                        <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <div class="or">
+                        <div class="line-or"></div>
+                        <span>Or</span>
+                        <div class="line-or"></div>
+                    </div>
+                    <div class="home-btns">
+                        <button type="button" id="generate-btn">Generate Palettes</button>
+                        <button type="button" id="Exp-img-btn">Expert from image</button>
+                    </div>
+                 </div>
+              </section>
+              <section id="trending">
+                 <div class="trend-header">
+                    <h2>Trending color Palettes</h2>
+                    <p>Discover the colors everyone loves.Explore trending palettes and find 
+                     fresh inspiration for your next creative project.</p>
+                 </div>
+                 <div></div>
+              </section>
+           </main>
+           <footer></footer>
+        </div>
+    </div>
+
+
+    <script src="javaScript.js"></script>
+</body>
+</html>
