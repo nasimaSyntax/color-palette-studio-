@@ -82,6 +82,16 @@ document.addEventListener("click", async function (e) {
         const html = await response.text();
 
         dashboardMain.innerHTML = html;
+        // حذف active از تمام لینک‌های سایدبار
+document.querySelectorAll("[data-side]").forEach(function(item) {
+    item.classList.remove("active");
+});
+// پیدا کردن لینک سایدبار مطابق آدرس فایل
+const sideLink = document.querySelector(`[data-file="${address}"]`);
+// فعال کردن لینک مربوطه
+if (sideLink) {
+    sideLink.classList.add("active");
+}
 
     } catch (err) {
         console.error(err);
@@ -124,6 +134,7 @@ if (home) {
         const html = await response.text();
 
         dashboardMain.innerHTML = html;
+        
 
     } catch (err) {
         console.error(err);
