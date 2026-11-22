@@ -1,3 +1,4 @@
+//index sidebar
 const burgerBtn = document.getElementById("burger");
 const navSlide = document.querySelector(".navbar");
 const closeSide = document.getElementById("closeSide");
@@ -9,12 +10,12 @@ closeSide.addEventListener("click", function(e) {
     e.stopPropagation();
     navSlide.classList.remove("active");
 });
-// Close navbar when clicking outside of it (and outside the burger button)
 document.addEventListener("click", function(e) {
     if (!e.target.closest(".navbar") && !e.target.closest("#burger")) {
         navSlide.classList.remove("active");
     }
 });
+//dashboard sidebar
 document.addEventListener("click", function(ev) {
     const dashMenu = ev.target.closest("#dashMenu");
     const dashClose = ev.target.closest("#closeDashboard");
@@ -28,7 +29,8 @@ document.addEventListener("click", function(ev) {
     dashSidebar.classList.remove("active");
     }
     if(!dashClose && !dashMenu) {
-        document.querySelector(".dashboard-sidebar").classList.remove("active");
+            const dashSidebar = document.querySelector(".dashboard-sidebar");
+        dashSidebar.classList.remove("active");
     }
 })
 const originalPage = document.getElementById("original-page");
@@ -72,6 +74,48 @@ document.addEventListener("click", async function (e) {
     // لود کردن صفحه مورد نظر
     try {
         const response = await fetch(address);
+
+        if (!response.ok) {
+            throw new Error("Page not found");
+        }
+
+        const html = await response.text();
+
+        dashboardMain.innerHTML = html;
+
+    } catch (err) {
+        console.error(err);
+        dashboardMain.innerHTML = "<p>Page not found!</p>";
+    }
+
+});
+document.addEventListener("click", async function(e) {
+
+    const clicked = e.target.closest("[data-side]");
+    const home = e.target.closest("[data-home]");
+if (home) {
+    window.location.href = "index.html";
+}
+    if (!clicked) return;
+
+    e.preventDefault();
+
+    const dashboardMain = document.getElementById("dashboard-main");
+    if (!dashboardMain) return;
+
+    // گرفتن آدرس فایل
+    const file = clicked.dataset.file;
+
+    // Active کردن لینک انتخاب شده
+    document.querySelectorAll("[data-side]").forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    clicked.classList.add("active");
+
+    // نمایش محتوای فایل
+    try {
+        const response = await fetch(file);
 
         if (!response.ok) {
             throw new Error("Page not found");
