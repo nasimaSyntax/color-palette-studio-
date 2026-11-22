@@ -19,9 +19,9 @@
                  <button type="button" id="burger">☰</button>
                  <nav class="navbar">
                     <button type="button" id="closeSide"><i class="fa-solid fa-xmark"></i></button>
-                    <a class="nav-link" href="#" data-link="my-palette" ><i class="fa-solid fa-palette"></i> My Palettes</a>
+                    <a class="nav-link" href="#" data-link="my-palette"><i class="fa-solid fa-palette"></i> My Palettes</a>
                     <a class="nav-link" href="#" data-link="explore"><i class="fa-solid fa-compass"></i> Explore</a>
-                    <a class="nav-link active" href="#" data-link="home"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link active" href="#" data-home="home"><i class="fa-solid fa-house"></i> Home</a>
                  </nav>
               </div>
               <div class="logo">
@@ -47,8 +47,8 @@
                         <div class="line-or"></div>
                     </div>
                     <div class="home-btns">
-                        <button type="button" id="generate-btn">Generate Palettes</button>
-                        <button type="button" id="Exp-img-btn">Expert from image</button>
+                        <button type="button" id="generate-btn" data-link="generate">Generate Palettes</button>
+                        <button type="button" id="Exp-img-btn" data-link="expert">Expert from image</button>
                     </div>
                  </div>
               </section>
@@ -101,11 +101,11 @@
                  <div class="color-tools">
                     <h1>Color tools</h1>
                     <div class="tool-box">
-                        <div class="tool-cart"><i class="fa-solid fa-arrow-right-arrow-left"></i>Convert color
+                        <div class="tool-cart" data-link="convert"><i class="fa-solid fa-arrow-right-arrow-left"></i>Convert color
                         </div>
-                        <div class="tool-cart"><i class="fa-solid fa-fill-drip"></i>Gradient Generator
+                        <div class="tool-cart" data-link="gradient"><i class="fa-solid fa-fill-drip"></i>Gradient Generator
                         </div>
-                        <div class="tool-cart"><i class="fa-solid fa-crosshairs"></i>Color Picker
+                        <div class="tool-cart" data-link="picker"><i class="fa-solid fa-crosshairs"></i>Color Picker
                         </div>
                     </div>
                  </div>
