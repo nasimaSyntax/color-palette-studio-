@@ -1,9 +1,25 @@
-<div class="generate-palette">
+<section class="generate-palette">
     <div class="generate-content">
-        <button type="button" class="back-btn"><i class="fa-solid fa-arrow-left"></i></button>
         <div class="generate-title">
             <h2>Generate Your Palette</h2>
             <p>Choose your favorite color and generate a beautiful palette of matching shades.</p>
         </div>
+        <div class="generate-box">
+            <div class="generate-choose-btn">
+                <button type="button" class="choose-btn" data-btn="hex">HEX</button>
+                <button type="button" class="choose-btn" data-btn="rgb">RGB</button>
+                <button type="button" class="choose-btn" data-btn="hsl">HSL</button>
+            </div>
+             <div class="base-color-text">
+                <p>Choose your base color</p>
+            </div>
+            <div class="generate-search">
+                <input type="search" id="generateSearch" minlength="3" placeholder="Enter your color ..">
+                <button type="button" id="generateSearchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <p id="generate-msg"></p>
+            
+            <button type="button" id="generateSubmit">Generate Palette</button>
+        </div>
     </div>
-</div>
+</section>
