@@ -499,7 +499,6 @@ function rgbTohsl(rgb) {
 
     return `hsl(${h}, ${s}%, ${l}%)`;
 }
-
 function createExploreCart(palette) {
   let cart = document.createElement("div");
   cart.classList.add("explore-cart");
@@ -522,4 +521,74 @@ function createExploreCart(palette) {
   `;
 
   return cart;
+}
+
+let palettesJson = [];
+async function trendDeta() {
+    const response = await fetch("../trending.json");
+    const deta = await response.json();
+    palettesJson = deta;
+    createTrend();
+    slider();
+}
+trendDeta();
+const track = document.querySelector(".track");
+const nextBtn = document.querySelector(".next");
+const prevBtn = document.querySelector(".preview");
+currentIndex = 0;
+
+function createTrend() {
+    track.innerHTML = palettesJson.map(tren => {
+        return `
+            <div class="trend-cart">
+                <div class="palette-colors">
+                    ${tren.colors.map(color => `
+                        <div class="color" style="background-color: ${color}">
+                            
+                        </div>
+                    `).join("")}
+                </div>
+
+                <div class="palette-info">
+                    <div class="trend-fav">
+                        <i class="fa-regular fa-heart" data-id="${tren.id}"></i>
+                        <span id="trend-fav-count-${tren.id}">3.1k</span>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"
+                       title="view palette"
+                       data-id="${tren.id}"></i>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+function slider() {
+    const trackCards = track.querySelectorAll(".trend-cart");
+    if (!trackCards.length) return;
+    const cardWidth = trackCards[0].offsetWidth;
+    const gap = 13;
+    const step = cardWidth + gap;
+    const maxIndex = Math.ceil(
+        (track.scrollWidth - track.clientWidth) / step
+    );
+    function updateButtons() {
+        prevBtn.style.display = currentIndex === 0 ? "none" : "block";
+        nextBtn.style.display = currentIndex >= maxIndex ? "none" : "block";
+    }
+    nextBtn.addEventListener("click", function() {
+        if (currentIndex < maxIndex) {
+            currentIndex++;
+            track.style.transform = `translateX(-${currentIndex * step}px)`;
+            updateButtons();
+        }
+    });
+    prevBtn.addEventListener("click", function() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            track.style.transform = `translateX(-${currentIndex * step}px)`;
+            updateButtons();
+        }
+    });
+    updateButtons();
 }
