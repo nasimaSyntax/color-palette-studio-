@@ -1,0 +1,77 @@
+[
+    {
+        "id":1,
+        "name": "Golden Sunset",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 1000,
+        "colors": [
+            "#9D0208",
+            "#E85D04",
+            "#F77F00",
+            "#FBB500",
+            "#FFB703"
+        ]
+    },
+    {
+        "id":2,
+        "name": "Tropical Sunset",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 2000,
+        "colors": [
+            "#00A5CF",
+            "#004E64",
+            "#EFEFD0",
+            "#F7C59F",
+            "#FF6B35"
+        ]   
+    },
+    {
+        "id":3,
+        "name": "Pink horizon",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 2000,
+        "colors": [
+            "#6D6875",
+            "#B5838D",
+            "#E5989B",
+            "#FFB4A2",
+            "#FFCDB2"
+        ]
+    },
+    {
+          "id":4,
+        "name": "Purple dusk",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 2000,
+        "colors": [
+            "#3A0CA3",
+            "#560BAD",
+            "#7209B7",
+            "#B5179E",
+            "#F72585"
+        ]
+    },
+    {
+          "id":5,
+        "name": "Desert sunset",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 2000,
+        "colors": [
+            "#3D405B",
+            "#8D5A4A",
+            "#C8553D",
+            "#E76F51",
+            "#F4A261"
+        ]
+    }
+]

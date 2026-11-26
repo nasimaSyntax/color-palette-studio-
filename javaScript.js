@@ -19,20 +19,23 @@ document.addEventListener("click", function(e) {
 document.addEventListener("click", function(ev) {
     const dashMenu = ev.target.closest("#dashMenu");
     const dashClose = ev.target.closest("#closeDashboard");
-    if(dashMenu) {
-     const dashSidebar = document.querySelector(".dashboard-sidebar");
-     dashSidebar.classList.add("active");
-    }
-  
-    if(dashClose) {
     const dashSidebar = document.querySelector(".dashboard-sidebar");
-    dashSidebar.classList.remove("active");
+    if (!dashSidebar) return;
+    if (dashMenu) {
+        dashSidebar.classList.add("active");
     }
-    if(!dashClose && !dashMenu) {
-            const dashSidebar = document.querySelector(".dashboard-sidebar");
+    if (dashClose) {
         dashSidebar.classList.remove("active");
     }
-})
+    if (
+        !dashMenu &&
+        !dashClose &&
+        !ev.target.closest(".dashboard-sidebar")
+    ) {
+        dashSidebar.classList.remove("active");
+    }
+});
+
 const originalPage = document.getElementById("original-page");
 document.addEventListener("click", async function (e) {
 
@@ -78,6 +81,73 @@ document.addEventListener("click", async function (e) {
         const html = await response.text();
 
         dashboardMain.innerHTML = html;
+  if(address === "pages/explore.html") {
+            const exploreBox = document.querySelector(".explore-box");
+            if(!exploreBox) return;
+            const generateExploree = document.getElementById("explore-more");
+            if(!generateExploree) return;
+            generateExploree.addEventListener("click", function() {
+                fetch("pages/generate.html")
+                .then(res => res.text())
+                .then(deta => {
+                    dashboardMain.innerHTML = deta;
+                })
+            })
+            fetch("../explore.json")
+            .then(res => res.json())
+.then(data => {
+
+    exploreBox.innerHTML = data.map(palette => {
+        return createExploreCart(palette).outerHTML;
+    }).join("");
+exploreBox.addEventListener("click", function(e) {
+
+    const arrow = e.target.closest(".arrow-explore");
+    if (!arrow) return;
+
+    const id = arrow.dataset.id;
+
+    const selected = data.find(palette => palette.id == id);
+    if (!selected) return;
+
+    const details = document.createElement("div");
+    details.classList.add("palette-details");
+
+    details.innerHTML = `
+        <h2>${selected.name}</h2>
+
+        <div class="exploreColors">
+            ${selected.colors.map(color => `
+                <div class="colorBox2" style="background-color: ${color}">
+                    ${color}
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    exploreBox.innerHTML = "";
+    exploreBox.appendChild(details);
+
+});
+});
+
+        }
+        
+       const fileInput = dashboardMain.querySelector("#fileInput");
+       const uploadContainer = dashboardMain.querySelector(".upload-image-container");
+       const extractContainer = dashboardMain.querySelector(".extract-upload");
+       const image = dashboardMain.querySelector("#previewImg");
+
+       if (fileInput) {
+          fileInput.addEventListener("change", function() {
+          const file = this.files[0];
+          if (!file) return;
+          image.src = URL.createObjectURL(file);
+          uploadContainer.style.display = "none";
+          extractContainer.style.display = "flex";
+
+        });
+    }
         // حذف active از تمام لینک‌های سایدبار
 document.querySelectorAll("[data-side]").forEach(function(item) {
     item.classList.remove("active");
@@ -85,6 +155,7 @@ document.querySelectorAll("[data-side]").forEach(function(item) {
 // پیدا کردن لینک سایدبار مطابق آدرس فایل
 const sideLink = document.querySelector(`[data-file="${address}"]`);
 // فعال کردن لینک مربوطه
+
 if (sideLink) {
     sideLink.classList.add("active");
 }
@@ -96,44 +167,126 @@ if (sideLink) {
 
 });
 //dashboard side
+
 document.addEventListener("click", async function(e) {
+
     const clicked = e.target.closest("[data-side]");
     const home = e.target.closest("[data-home]");
-if (home) {
-    window.location.href = "index.html";
-}
+
+    if (home) {
+        window.location.href = "../index.html";
+        return;
+    }
     if (!clicked) return;
-
     e.preventDefault();
-
     const dashboardMain = document.getElementById("dashboard-main");
     if (!dashboardMain) return;
 
-    // گرفتن آدرس فایل
+    const dataValue = clicked.dataset.side;
     const file = clicked.dataset.file;
 
-    // Active کردن لینک انتخاب شده
-    document.querySelectorAll("[data-side]").forEach(function(item) {
+    // Active link
+    document.querySelectorAll("[data-side]").forEach(item => {
         item.classList.remove("active");
     });
 
     clicked.classList.add("active");
 
-    // نمایش محتوای فایل
     try {
+        // Load HTML page
         const response = await fetch(file);
 
         if (!response.ok) {
             throw new Error("Page not found");
         }
+
         const html = await response.text();
         dashboardMain.innerHTML = html;
+          if(file === "pages/explore.html") {
+            const exploreBox = document.querySelector(".explore-box");
+            if(!exploreBox) return;
+            const generateExploree = document.getElementById("explore-more");
+            if(!generateExploree) return;
+            generateExploree.addEventListener("click", function() {
+                fetch("pages/generate.html")
+                .then(res => res.text())
+                .then(deta => {
+                    dashboardMain.innerHTML = deta;
+                })
+            })
+            fetch("../explore.json")
+            .then(res => res.json())
+            .then(data => {
+
+       exploreBox.innerHTML = data.map(palette => {
+        return createExploreCart(palette).outerHTML;
+         }).join("");
+      exploreBox.addEventListener("click", function(e) {
+
+    const arrow = e.target.closest(".arrow-explore");
+    if (!arrow) return;
+
+    const id = arrow.dataset.id;
+
+    const selected = data.find(palette => palette.id == id);
+    if (!selected) return;
+
+    const details = document.createElement("div");
+    details.classList.add("palette-details");
+
+    details.innerHTML = `
+        <h2>${selected.name}</h2>
+
+        <div class="exploreColors">
+            ${selected.colors.map(color => `
+                <div class="colorBox2" style="background-color: ${color}">
+                    ${color}
+                </div>
+            `).join("")}
+        </div>
+    `;
+    details.addEventListener("click", (c) => {
+        const boxColor = c.target.closest(".colorBox2");
+        if(!boxColor) return;
+        const hexCopy = boxColor.textContent.trim();
+        navigator.clipboard.writeText(hexCopy)
+        .then(() => {
+            alert("copied");
+        })
+    })
+    exploreBox.innerHTML = "";
+    exploreBox.appendChild(details);
+
+});
+});
+
+        }
+
+       const fileInput = dashboardMain.querySelector("#fileInput");
+       const uploadContainer = dashboardMain.querySelector(".upload-image-container");
+       const extractContainer = dashboardMain.querySelector(".extract-upload");
+       const image = dashboardMain.querySelector("#previewImg");
+
+
+       if (fileInput) {
+
+          fileInput.addEventListener("change", function() {
+          const file = this.files[0];
+          if (!file) return;
+          image.src = URL.createObjectURL(file);
+          uploadContainer.style.display = "none";
+          extractContainer.style.display = "flex";
+
+        });
+    }
+
     } catch (err) {
         console.error(err);
         dashboardMain.innerHTML = "<p>Page not found!</p>";
     }
 
 });
+
 
     let formatBtn = "";
     let msg ="";
@@ -185,14 +338,14 @@ document.addEventListener("click", function(event) {
         } else {
             message.textContent = "";
         }
-        if(formatBtn === "rgb" && !/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/.test(colorValue)) {
+        if(formatBtn === "rgb" && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(colorValue) && !/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/.test(colorValue) && !/^(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})$/) {
             message.textContent = "enter valid RGB !"
             message.style.color = "red";  
             return;  
         } else {
             message.textContent = "";
         }
-          if(formatBtn === "hsl" && !/^\(\s*(\d{1,3})\s*,\s*(\d{1,3})%\s*,\s*(\d{1,3})%\s*\)$/.test(colorValue)) {
+          if(formatBtn === "hsl" && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(colorValue) && !/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/.test(colorValue) && !/^(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})$/ && !/^\(\s*(\d{1,3})\s*,\s*(\d{1,3})%\s*,\s*(\d{1,3})%\s*\)$/.test(colorValue)) {
             message.textContent = "enter valid HSL !"
             message.style.color = "red";  
             return;  
@@ -202,35 +355,171 @@ document.addEventListener("click", function(event) {
 
     }
     message.textContent = "";
-    generate.textContent = "generating ..";
+    generate.textContent = "..";
     let colors;
     if(formatBtn === "hex") {
         colors = setTimeout(function() {
             hexToRgb(colorValue);
-        }, 2000)
+        },1000)
     }
-});
+    if(formatBtn === "rgb") {
+        let rgbNumber = colorValue.replace("rgb", "").replace("(", "").replace(")", "").split(",").map(Number);
+       if(colorValue.startsWith("#")) {
+        colors = hexToRgb(colorValue);
+       }
+       if(colorValue.startsWith("rgb")) {
+        colors = hexResult(rgbNumber);
+       }
+    }
+     if (formatBtn === "hsl") {
+    let colors;
 
-const opcity = [0.1, 0.2, 0.3, 0.4, 0.5];
+    if (colorValue.startsWith("#")) {
+        colors = hexToRgb(colorValue);
+
+    } else if (colorValue.startsWith("rgb")) {
+        colors = colorValue
+            .replace("rgb", "")
+            .replace("(", "")
+            .replace(")", "")
+            .split(",")
+            .map(Number);
+    }
+     hexResult(colors);
+}
+});
+let rgb;
 function hexToRgb(hex) {
    hex = hex.replace("#", "");
    let r = parseInt(hex.slice(0, 2), 16);
    let g = parseInt(hex.slice(2, 4), 16);
    let b = parseInt(hex.slice(4, 6), 16);
-   const rgb = [r, g, b]
+   rgb = [r, g, b];
    hexResult(rgb);
 }
-
-function hexResult(r, g, b) {
+//light
+function lighten(r, g, b, amount) {
+    return[
+        Math.round(r + (255-r) * amount),
+        Math.round(g + (255-g) * amount),
+        Math.round(b + (255-b) * amount)
+    ];
+}
+//dark
+function darken(r, g, b, amount) {
+    return[
+        Math.round(r * (1 - amount)),
+        Math.round(g * (1 - amount)),
+        Math.round(b * (1 - amount))
+    ];
+}
+//hex result
+function hexResult(RGB) {
+    const amounts = [0.1, 0.2, 0.3, 0.4,0.5, 0.6];
+    let darkShades = [];
+    let lightShades = [];
+    amounts.forEach(function(amount) {
+        darkShades.push(darken(...RGB, amount));
+        lightShades.push(lighten(...RGB, amount));
+    });
+    let shades = [
+        ...darkShades.reverse(),
+        RGB,
+        ...lightShades
+    ];
+    createPalette(shades);
+}
+//create palette
+function createPalette(shades) {
     const dashboardMain = document.getElementById("dashboard-main");
     if (!dashboardMain) return;
-
     fetch("pages/details.html")
         .then(res => res.text())
-        .then(data => {
+        .then(data => { 
             dashboardMain.innerHTML = data;
-            const detailsBox = document.querySelector(".result-container");
-            if(!detailsBox) return;
-            detailsBox.innerHTML = r, g, b;
-     });
+            const gen = document.querySelector(".gen-content");
+            if (!gen) return;
+            gen.textContent = "Your generated palette";
+            shades.forEach(function(shade) {
+                let colorCode;
+               if(formatBtn === "hex") {
+                  colorCode = "#" + shade.map(function(value) {
+                    return value.toString(16).padStart(2, "0");
+                }).join("");
+               } else if (formatBtn === "rgb") {
+                 colorCode = `rgb(${shade.join(",")})`;
+               }
+               else if(formatBtn === "hsl") {
+                colorCode = rgbTohsl(shade);
+               }
+                 gen.innerHTML += `
+                    <div class="shadeCart" style="background-color:rgb(${shade.join(",")})">
+                        <span class="shadeHex">${colorCode}</span>
+                    </div>
+                `;
+            });
+            gen.addEventListener("click", function(e) {
+                const cartHex = e.target.closest(".shadeCart");
+                if(!cartHex) return;
+                const copyHex = cartHex.querySelector(".shadeHex").textContent;
+                navigator.clipboard.writeText(copyHex);
+            })
+        });
+}
+function rgbTohsl(rgb) {
+    let r = rgb[0] / 255;
+    let g = rgb[1] / 255;
+    let b = rgb[2] / 255;
+    
+    let max = Math.max(r, g, b);
+    let min = Math.min(r, g, b);
+
+    let h, s, l;
+    l = (max + min) / 2;
+    if(max === min) {
+        h = 0;
+        s = 0;
+    } else {
+        let d = max-min;
+        s = l > 0.5
+              ? d / (2 - max - min)
+              : d / (max + min);
+        if(max === r) {
+            h = (g - b)/d+ (g<b ? 6 : 0);
+        } else if(max === g) {
+            h = (b-r)/d+2;
+        } else {
+            h = (r-g)/d+4;
+        }
+        h/= 6
+    }
+    h = Math.round(h * 360);
+    s = Math.round(s * 100);
+    l = Math.round(l * 100);
+
+    return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
+function createExploreCart(palette) {
+  let cart = document.createElement("div");
+  cart.classList.add("explore-cart");
+  cart.dataset.id = palette.id;
+
+  cart.innerHTML = `
+    <h4>${palette.name}</h4>
+    <div class="explore-colors">
+      ${palette.colors.map(color => `
+        <div class="colorBox" style="background-color: ${color}">
+          ${color}
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="explore-icons">
+      <i class="fa-regular fa-copy" data-id="${palette.id}"></i>
+      <i class="fa-solid fa-angle-right arrow-explore" data-id="${palette.id}"></i>
+    </div>
+  `;
+
+  return cart;
 }

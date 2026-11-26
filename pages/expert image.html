@@ -1,1 +1,76 @@
-<div>expert</div>
+<section id="expertImage">
+      <div class="upload-image-container">
+          <div class="expert-title">
+             <h1>Extract colors from Image</h1>
+          </div>
+          <div class="extract-box">
+             <div class="extract-icon">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <i class="fa-solid fa-cloud-arrow-up" title="try again"></i>
+                <p>Upload an image and instantly discover<br> it's beautiful color palette</p>
+                <label for="fileInput" class="upload-btn" >Upload image</label>
+                <span>PNG, JPG, WEPG</span>
+             </div>
+          </div>
+      </div>
+      <div class="extract-upload">
+                <div class="uploaded-icon">
+                    <h3>Your uploaded image</h3>
+                    <i class="fa-solid fa-rotate-right"></i>
+                </div>
+                <div class="self-upload">
+                   <img src="../color images/2.webp" alt="" id="previewImg">
+               </div>
+               <div class="color-quant">
+                 <h4>Color quantity</h4>
+                 <p>Choose how many colors to extract</p>
+                 <div class="quant-btns">
+                     <button type="button" class="quant-btn" value="2">2</button>
+                     <button type="button" class="quant-btn" value="4">4</button>
+                     <button type="button" class="quant-btn" value="6">6</button>
+                     <button type="button" class="quant-btn" value="7">7</button>
+                     <button type="button" class="quant-btn" value="8">8</button>
+                  </div>
+               </div>
+               <button type="button" class="Extract" id="extract-colors-btn">Extract</button>
+      </div> 
+      <div class="extract-result">
+          <div class="extraction-head">
+            <i class="fa-solid fa-palette"></i>
+            <div class="extracttion-title">
+                <h2>Color Extraction</h2>
+                <p>Your image , your colors</p>
+            </div>
+          </div>
+          <div class="extraction-palettes">
+             <div class="extraction-quant"><span>3</span> colors Extracted</div>
+             
+             <div class="extraction-colors">
+                <div class="extraction-one-palette">
+                    <span>#ed23ff</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+                <div class="extraction-one-palette">
+                    <span>#ed23ff</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+                <div class="extraction-one-palette">
+                    <span>#ed23ff</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+                <div class="extraction-one-palette">
+                    <span>#ed23ff</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+                <div class="extraction-one-palette">
+                    <span>#ed23ff</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+                <div class="extraction-one-palette">
+                    <span>#ed23ff</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+             </div>
+          </div>
+      </div>
+</section>
