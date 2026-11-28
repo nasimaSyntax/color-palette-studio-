@@ -11,11 +11,71 @@
             "#E85D04",
             "#F77F00",
             "#FBB500",
-            "#FFB703"
+            "#FFB723"
         ]
     },
     {
         "id":2,
+        "name": "Lavender Garden",
+        "category": "garden",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 1000,
+        "colors": [
+            "#2F184B",
+            "#6247AA",
+            "#A06CD5",
+            "#C8B6E2",
+            "#EADCF8"
+        ]
+    },
+    {
+        "id":3,
+        "name": "Rose Elegance",
+        "category": "rose flower",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 1000,
+        "colors": [
+            "#8C3A54",
+            "#FB6F92",
+            "#FF8FA3",
+            "#FFADAD",
+            "#FFCCD5"
+        ]
+    },
+    {
+        "id":4,
+        "name": "Electric Fun",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 1000,
+        "colors": [
+            "#FEE440",
+            "#4CC9F0",
+            "#4361EE",
+            "#7209B7",
+            "#F72585"
+        ]
+    },
+    {
+        "id":5,
+        "name": "Jelly Beans",
+        "category": "sunset",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 1000,
+        "colors": [
+            "#70D6FF",
+            "#E9FF70",
+            "#FFD670",
+            "#F94144",
+            "#FF70A6"
+        ]
+    },
+    {
+        "id":6,
         "name": "Tropical Sunset",
         "category": "sunset",
         "author": "nasima",
@@ -30,7 +90,7 @@
         ]   
     },
     {
-        "id":3,
+        "id":7,
         "name": "Pink horizon",
         "category": "sunset",
         "author": "nasima",
@@ -45,7 +105,7 @@
         ]
     },
     {
-          "id":4,
+          "id":8,
         "name": "Purple dusk",
         "category": "sunset",
         "author": "nasima",
@@ -60,7 +120,7 @@
         ]
     },
     {
-          "id":5,
+          "id":9,
         "name": "Desert sunset",
         "category": "sunset",
         "author": "nasima",

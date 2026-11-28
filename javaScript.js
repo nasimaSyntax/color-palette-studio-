@@ -167,7 +167,7 @@ if (sideLink) {
 
 });
 //dashboard side
-
+let exploreDeta =[];
 document.addEventListener("click", async function(e) {
 
     const clicked = e.target.closest("[data-side]");
@@ -217,7 +217,7 @@ document.addEventListener("click", async function(e) {
             fetch("../explore.json")
             .then(res => res.json())
             .then(data => {
-
+         exploreDeta = data;
        exploreBox.innerHTML = data.map(palette => {
         return createExploreCart(palette).outerHTML;
          }).join("");
@@ -509,7 +509,7 @@ function createExploreCart(palette) {
     <div class="explore-colors">
       ${palette.colors.map(color => `
         <div class="colorBox" style="background-color: ${color}">
-          ${color}
+        
         </div>
       `).join("")}
     </div>
@@ -522,7 +522,6 @@ function createExploreCart(palette) {
 
   return cart;
 }
-
 let palettesJson = [];
 async function trendDeta() {
     const response = await fetch("../trending.json");
@@ -536,7 +535,6 @@ const track = document.querySelector(".track");
 const nextBtn = document.querySelector(".next");
 const prevBtn = document.querySelector(".preview");
 currentIndex = 0;
-
 function createTrend() {
     track.innerHTML = palettesJson.map(tren => {
         return `
@@ -548,20 +546,37 @@ function createTrend() {
                         </div>
                     `).join("")}
                 </div>
-
                 <div class="palette-info">
                     <div class="trend-fav">
                         <i class="fa-regular fa-heart" data-id="${tren.id}"></i>
-                        <span id="trend-fav-count-${tren.id}">3.1k</span>
+                        <span id="trend-fav-count-${tren.id}">${tren.like}</span>
                     </div>
-
-                    <i class="fa-solid fa-arrow-right arrow"
-                       title="view palette"
-                       data-id="${tren.id}"></i>
+                    <i class="fa-solid fa-arrow-right arrow" title="view palette" data-id="${tren.id}"></i>
                 </div>
             </div>
         `;
     }).join("");
+track.addEventListener("click", async function(a) {
+
+    const arrow = a.target.closest(".arrow");
+    if (!arrow) return;
+
+    const id = Number(arrow.dataset.id);
+
+    const selectTrend = palettesJson.find(
+        palette => palette.id === id
+    );
+    if (!selectTrend) return;
+    const response = await fetch("pages/dashboard.html");
+    const dash = await response.text();
+    originalPage.innerHTML = dash;
+    const dashMain = document.querySelector("#dashboard-main");
+    if (!dashMain) return;
+    const detailResponse = await fetch("pages/details.html");
+    const detail = await detailResponse.text();
+    dashMain.innerHTML = detail;
+    createTrndDetails(selectTrend);
+});
 }
 function slider() {
     const trackCards = track.querySelectorAll(".trend-cart");
@@ -591,4 +606,155 @@ function slider() {
         }
     });
     updateButtons();
+}
+function createTrndDetails(palette) {
+    const detailsContainer = document.querySelector(".gen-content");
+    if (!detailsContainer || !palette) return;
+    detailsContainer.innerHTML = `
+        <h2 style="color:#7131e0">Palette Details</h2>
+        <p style="color:#191919">See our Explore palette to find your favorite colors</p>
+        <div class="details-colors">
+           <div class="details-titles">
+             <h3 style="margin-bottom: 4px">${palette.name} <span>Colors</span></h3>
+             <i class="fa-regular fa-heart" data-id="${palette.id}"></i>
+          </div>
+            ${palette.colors.map(color => `
+                <div class="details-color" style="background-color: ${color}">
+                 <i class="fa-regular fa-copy" data-id="${palette.id}"></i>
+                <span>${color}</span></div>
+            `).join("")}
+        </div>
+    `;
+}
+
+
+let allPalette = [];
+async function loadSearchJson() {
+    const [trendRes, exploreRes] = await Promise.all([
+        fetch("../trending.json"),
+        fetch("../explore.json")
+    ]);
+    const trendData = await trendRes.json();
+    const exploreData = await exploreRes.json();
+    allPalette = [...trendData, ...exploreData];
+}
+const homeSearch = document.getElementById("searchInput");
+const homeSearchIcon = document.getElementById("searchBtn");
+const searchResultsBox = document.querySelector(".serachResultBox");
+let resultHome;
+homeSearch.addEventListener("input", () => {
+    const searchValue = homeSearch.value.toLowerCase().trim();
+    resultHome = allPalette.filter(palette => {
+        const name = palette.name?.toLowerCase() || "";
+        const category = palette.category?.toLowerCase() || "";
+
+        const colorMatch = palette.colors?.some(color =>
+            getColorGroup(color).toLowerCase() === searchValue
+        );
+        return (
+            name.includes(searchValue) ||
+            category.includes(searchValue) ||
+            colorMatch
+        );
+    });
+    searchResultsBox.innerHTML = resultHome.map((palette, index) => {
+        return `
+            <div class="one-result-search" data-index="${index}">
+                ${palette.name}
+            </div>
+        `;
+    }).join("");
+    searchResultsBox.style.display =
+        searchValue && resultHome.length ? "block" : "none";
+});
+homeSearchIcon.addEventListener("click", function() {
+    if (!resultHome?.length) return;
+    openPalette(resultHome[0]);
+});
+searchResultsBox.addEventListener("click", function(r) {
+    const resultItem = r.target.closest(".one-result-search");
+    if(!resultItem) return;
+    const resultIndex = Number(resultItem.dataset.index);
+    const selectedResult = resultHome[resultIndex];
+    openPalette(selectedResult);
+})
+loadSearchJson();
+
+function openPalette(palette) {
+    fetch("pages/dashboard.html")
+        .then(res => res.text())
+        .then(dash => {
+            originalPage.innerHTML = dash;
+
+            const dashMain = document.querySelector("#dashboard-main");
+            if (!dashMain) return;
+
+            return fetch("pages/details.html")
+                .then(res => res.text())
+                .then(detail => {
+                    dashMain.innerHTML = detail;
+                    createTrndDetails(palette);
+                });
+        });
+}
+
+function hexToHsl(hex) {
+    hex = hex.replace("#", "");
+    const r = parseInt(hex.substring(0, 2), 16) / 255;
+    const g = parseInt(hex.substring(2, 4), 16) / 255;
+    const b = parseInt(hex.substring(4, 6), 16) / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h, s, l;
+    l = (max + min) / 2;
+    if (max === min) {
+        h = s = 0;
+    } else {
+        const d = max - min;
+        s = l > 0.5
+            ? d / (2 - max - min)
+            : d / (max + min);
+
+        switch (max) {
+            case r:
+                h = (g - b) / d + (g < b ? 6 : 0);
+                break;
+
+            case g:
+                h = (b - r) / d + 2;
+                break;
+
+            case b:
+                h = (r - g) / d + 4;
+                break;
+        }
+        h /= 6;
+    }
+    return {
+        h: Math.round(h * 360),
+        s: Math.round(s * 100),
+        l: Math.round(l * 100)
+    };
+}
+function getColorGroup(hex) {
+    const hsl = hexToHsl(hex);
+
+    const { h, s, l } = hsl;
+
+    // Achromatic colors
+    if (l <= 10) return "Black";
+    if (l >= 95) return "White";
+    if (s <= 10) return "Gray";
+
+    // Chromatic colors
+    if (h < 15 || h >= 345) return "Red";
+    if (h < 40) return "Orange";
+    if (h < 65) return "Yellow";
+    if (h < 150) return "Green";
+    if (h < 190) return "Cyan";
+    if (h < 250) return "Blue";
+    if (h < 290) return "Purple";
+    if (h < 330) return "Pink";
+
+    return "Red";
 }

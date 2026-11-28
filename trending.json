@@ -1,0 +1,26 @@
+[
+     {
+        "id": 1,
+        "name": "Nature",
+        "like": 1021,
+        "colors": ["#386641", "#6a994e", "#a7c957"]
+    },
+    {
+        "id": 2,
+        "name": "Ocean",
+        "like": 700,
+        "colors": ["#003049", "#669bbc", "#a8dadc"]
+    },
+    {
+        "id": 3,
+        "name": "Matcha garden",
+        "like": 560,
+        "colors": ["#283618", "#dda15e", "#a3b18a"]
+    },
+    {
+        "id": 4,
+        "name": "Cherry blossom",
+        "like": 400,
+        "colors": ["#590d22", "#800f2f", "#ff758f"]
+    }
+]
