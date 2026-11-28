@@ -631,8 +631,8 @@ function createTrndDetails(palette) {
 let allPalette = [];
 async function loadSearchJson() {
     const [trendRes, exploreRes] = await Promise.all([
-        fetch("../trending.json"),
-        fetch("../explore.json")
+        fetch("./trending.json"),
+        fetch("./explore.json")
     ]);
     const trendData = await trendRes.json();
     const exploreData = await exploreRes.json();
