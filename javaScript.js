@@ -218,7 +218,7 @@ document.addEventListener("click", async function(e) {
             .then(res => res.json())
             .then(data => {
          exploreDeta = data;
-       exploreBox.innerHTML = data.map(palette => {
+       exploreBox.innerHTML = exploreDeta.map(palette => {
         return createExploreCart(palette).outerHTML;
          }).join("");
       exploreBox.addEventListener("click", function(e) {
