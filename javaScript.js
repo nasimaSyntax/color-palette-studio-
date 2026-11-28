@@ -214,7 +214,7 @@ document.addEventListener("click", async function(e) {
                     dashboardMain.innerHTML = deta;
                 })
             })
-            fetch("../explore.json")
+            fetch("./explore.json")
             .then(res => res.json())
             .then(data => {
          exploreDeta = data;
