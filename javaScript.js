@@ -93,7 +93,7 @@ document.addEventListener("click", async function (e) {
                     dashboardMain.innerHTML = deta;
                 })
             })
-            fetch("../explore.json")
+            fetch("./explore.json")
             .then(res => res.json())
 .then(data => {
 
@@ -174,7 +174,7 @@ document.addEventListener("click", async function(e) {
     const home = e.target.closest("[data-home]");
 
     if (home) {
-        window.location.href = "../index.html";
+        window.location.href = "./index.html";
         return;
     }
     if (!clicked) return;
@@ -524,11 +524,25 @@ function createExploreCart(palette) {
 }
 let palettesJson = [];
 async function trendDeta() {
-    const response = await fetch("../trending.json");
-    const deta = await response.json();
-    palettesJson = deta;
-    createTrend();
-    slider();
+    try {
+        const response = await fetch("./trending.json");
+
+        if (!response.ok) {
+            throw new Error("Trending JSON not found");
+        }
+
+        const deta = await response.json();
+
+        palettesJson = deta;
+
+        console.log("Trending palettes:", palettesJson);
+
+        createTrend();
+        slider();
+
+    } catch (error) {
+        console.log("Error:", error);
+    }
 }
 trendDeta();
 const track = document.querySelector(".track");
