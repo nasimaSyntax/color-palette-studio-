@@ -36,21 +36,36 @@ document.addEventListener("click", function(ev) {
     }
 });
 
-const originalPage = document.getElementById("original-page");
-document.addEventListener("click", async function (e) {
+const  accountBtn = document.querySelector(".user");
+const  accountModalForms = document.querySelector(".formsModal");
+const  closetModalForms = document.querySelector("#closeFormsModal");
+const  formBtns = document.querySelectorAll(".formBtns");
+const signBox = document.getElementById("signupBox");
+const loginBox = document.getElementById("loginBox");
 
-    // گرفتن لینک‌هایی که data-link دارند
+accountBtn.addEventListener("click", function() {
+   accountModalForms.classList.add("show");
+})
+closetModalForms.addEventListener("click", function() {
+    accountModalForms.classList.remove("show");
+})
+formBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const clicked = btn.dataset.form;
+        formBtns.forEach(formBtn => formBtn.classList.toggle("active", formBtn.dataset.form === clicked));
+        btn.classList.add("active");
+        document.querySelectorAll(".form-grid").forEach(box => box.classList.remove("active"));
+        document.getElementById(clicked).classList.add("active");
+    });
+})
+const originalPage = document.getElementById("original-page");
+let imageUpload;
+document.addEventListener("click", async function (e) {
     const link = e.target.closest("[data-link]");
     if (!link) return;
-
     e.preventDefault();
-
-    // گرفتن آدرس فایل از data-address
     const address = link.dataset.add;
-
-    // اول داشبورد را لود کن
     if (!document.getElementById("dashboard-main")) {
-
         try {
             const response = await fetch("pages/dashboard.html");
 
@@ -133,21 +148,7 @@ exploreBox.addEventListener("click", function(e) {
 
         }
         
-       const fileInput = dashboardMain.querySelector("#fileInput");
-       const uploadContainer = dashboardMain.querySelector(".upload-image-container");
-       const extractContainer = dashboardMain.querySelector(".extract-upload");
-       const image = dashboardMain.querySelector("#previewImg");
 
-       if (fileInput) {
-          fileInput.addEventListener("change", function() {
-          const file = this.files[0];
-          if (!file) return;
-          image.src = URL.createObjectURL(file);
-          uploadContainer.style.display = "none";
-          extractContainer.style.display = "flex";
-
-        });
-    }
         // حذف active از تمام لینک‌های سایدبار
 document.querySelectorAll("[data-side]").forEach(function(item) {
     item.classList.remove("active");
@@ -169,10 +170,8 @@ if (sideLink) {
 //dashboard side
 let exploreDeta =[];
 document.addEventListener("click", async function(e) {
-
     const clicked = e.target.closest("[data-side]");
     const home = e.target.closest("[data-home]");
-
     if (home) {
         window.location.href = "./index.html";
         return;
@@ -181,28 +180,22 @@ document.addEventListener("click", async function(e) {
     e.preventDefault();
     const dashboardMain = document.getElementById("dashboard-main");
     if (!dashboardMain) return;
-
     const dataValue = clicked.dataset.side;
     const file = clicked.dataset.file;
-
     // Active link
     document.querySelectorAll("[data-side]").forEach(item => {
         item.classList.remove("active");
     });
-
     clicked.classList.add("active");
 
     try {
-        // Load HTML page
         const response = await fetch(file);
-
         if (!response.ok) {
             throw new Error("Page not found");
         }
-
         const html = await response.text();
         dashboardMain.innerHTML = html;
-          if(file === "pages/explore.html") {
+        if(file === "pages/explore.html") {
             const exploreBox = document.querySelector(".explore-box");
             if(!exploreBox) return;
             const generateExploree = document.getElementById("explore-more");
@@ -262,34 +255,18 @@ document.addEventListener("click", async function(e) {
 
         }
 
-       const fileInput = dashboardMain.querySelector("#fileInput");
-       const uploadContainer = dashboardMain.querySelector(".upload-image-container");
-       const extractContainer = dashboardMain.querySelector(".extract-upload");
-       const image = dashboardMain.querySelector("#previewImg");
 
 
-       if (fileInput) {
 
-          fileInput.addEventListener("change", function() {
-          const file = this.files[0];
-          if (!file) return;
-          image.src = URL.createObjectURL(file);
-          uploadContainer.style.display = "none";
-          extractContainer.style.display = "flex";
-
-        });
-    }
-
-    } catch (err) {
-        console.error(err);
-        dashboardMain.innerHTML = "<p>Page not found!</p>";
-    }
+        } catch (err) {
+          console.error(err);
+          dashboardMain.innerHTML = "<p>Page not found!</p>";
+        }
 
 });
 
-
-    let formatBtn = "";
-    let msg ="";
+let formatBtn = "";
+let msg ="";
 // HEX / RGB / HSL buttons
 document.addEventListener("click", function(event) {
     const btn = event.target.closest("[data-btn]");
@@ -693,7 +670,6 @@ searchResultsBox.addEventListener("click", function(r) {
     openPalette(selectedResult);
 })
 loadSearchJson();
-
 function openPalette(palette) {
     fetch("pages/dashboard.html")
         .then(res => res.text())
@@ -711,7 +687,6 @@ function openPalette(palette) {
                 });
         });
 }
-
 function hexToHsl(hex) {
     hex = hex.replace("#", "");
     const r = parseInt(hex.substring(0, 2), 16) / 255;
@@ -771,4 +746,54 @@ function getColorGroup(hex) {
     if (h < 330) return "Pink";
 
     return "Red";
+}
+
+function extractColors(count) {
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = imageUpload.naturalWidth;
+    canvas.height = imageUpload.naturalHeight;
+
+    ctx.drawImage(imageUpload, 0, 0);
+
+    const imageData = ctx.getImageData(
+        0, 0,
+        canvas.width,
+        canvas.height
+    );
+
+    const pixels = imageData.data;
+    const colors = {};
+
+    for (let i = 0; i < pixels.length; i += 4) {
+
+        const r = pixels[i];
+        const g = pixels[i + 1];
+        const b = pixels[i + 2];
+        const a = pixels[i + 3];
+
+        if (a < 128) continue;
+
+        // گروه‌بندی رنگ‌ها
+        const red = Math.round(r / 32) * 32;
+        const green = Math.round(g / 32) * 32;
+        const blue = Math.round(b / 32) * 32;
+
+        const key = `rgb(${red}, ${green}, ${blue})`;
+
+        colors[key] = (colors[key] || 0) + 1;
+    }
+
+   return Object.entries(colors)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, count)
+    .map(color => {
+        const [r, g, b] = color[0].match(/\d+/g).map(Number);
+
+        return "#" + [r, g, b]
+            .map(value => value.toString(16).padStart(2, "0"))
+            .join("");
+    });
 }

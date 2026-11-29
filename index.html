@@ -16,16 +16,72 @@
 </head>
 <body>
     <div id="original-page">
+        <div class="formsModal">
+           <button type="button" id="closeFormsModal"><i class="fa-solid fa-xmark"></i></button>
+           <div class="form-grid active" id="signupBox">
+              <img src="color images/sign-image.jpg">
+              <form id="signUpForm">
+              <div class="form-head-btn">
+                 <button type="button" data-form="signupBox" class="formBtns active"><i class="fa-regular fa-user"></i>Sign Up</button>
+                 <button type="button" data-form="loginBox" class="formBtns"><i class="fa-solid fa-right-to-bracket"></i>Login</button>
+              </div>
+              <h4>Don't have an account?</h4>
+              <p>Create account</p>
+              <div class="input-group">
+                <label for="signName">FulName</label>
+                <input type="text" id="signName" name="signName" placeholder="Your fullname">
+              </div>
+              <div class="input-group">
+                <label for="signEmail">Email Address</label>
+                <input type="email" id="signEmail" name="signEmail" placeholder="Your email address">
+              </div>
+              <div class="input-group">
+                <label for="signPassword">Password</label>
+                <input type="password" id="signPassword" name="signPassword" placeholder="Your password">
+              </div>
+              <div class="input-group">
+                <label for="signPassword2">Confirm password</label>
+                <input type="password" id="signPassword2" name="signPassword2" placeholder="Confirm your password">
+              </div>
+              <button id="signUpSubmit" type="button"  class="formSubmitng">Sign Up</button>
+             </form>
+           </div>
+           <div class="form-grid" id="loginBox">
+               <img src="color images/login-image.jpg">
+              <form id="loginForm">
+               <div class="form-head-btn">
+                 <button type="button" data-form="signupBox" class="formBtns"><i class="fa-regular fa-user"></i>Sign Up</button>
+                 <button type="button" data-form="loginBox" class="formBtns"><i class="fa-solid fa-right-to-bracket"></i>Login</button>
+               </div>
+               <h2>Welcome!</h2>
+               <div class="input-group">
+                  <label for="loginName">FulName</label>
+                  <input type="text" id="loginName" name="loginName" placeholder="Your fullname">
+               </div>
+                <div class="input-group">
+                  <label for="loginEmail">Email Address</label>
+                  <input type="email" id="loginEmail" name="loginEmail" placeholder="Your email address">
+               </div>
+               
+               <button id="loginSubmit" type="button" class="formSubmitng">Login</button>
+              </form>
+           </div>
+        </div>
         <div class="landing-page">
            <header>
               <div class="burger-menu">
                  <button type="button" id="burger">☰</button>
                  <nav class="navbar">
                     <button type="button" id="closeSide"><i class="fa-solid fa-xmark"></i></button>
-                    <a class="nav-link" href="#" data-link="Profile" data-add="pages/profile.html"><i class="fa-solid fa-user"></i> Account</a>
+                    <a class="nav-link" href="#" data-home="home"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link user" href="#"><i class="fa-solid fa-user"></i> Account</a>
                     <a class="nav-link" href="#" data-link="my-palette" data-add="pages/my palette.html"><i class="fa-solid fa-palette"></i> My Palettes</a>
                     <a class="nav-link" href="#" data-link="explore" data-add="pages/explore.html"><i class="fa-solid fa-compass"></i> Explore</a>
-                    <a class="nav-link" href="#" data-home="home"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link dashHide" href="#" data-link="Profile" data-add="pages/profile.html"><i class="fa-solid fa-heart"></i> Favorite</a>
+                    <a class="nav-link dashHide" href="#" data-link="Profile" data-add="pages/profile.html"><i class="fa-solid fa-plus"></i> Create Palette</a>
+                    <a class="nav-link dashHide" href="#" data-link="Profile" data-add="pages/profile.html"><i class="fa-solid fa-history"></i> Recently Viewed</a>
+                    <a class="nav-link dashHide" href="#" data-link="Profile" data-add="pages/profile.html"><i class="fa-solid fa-gear"></i> Setting</a>
+                    <a class="nav-link dashHide" href="#" data-link="Profile" data-add="pages/profile.html"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
                  </nav>
               </div>
               <div class="logo">
