@@ -86,17 +86,13 @@ document.addEventListener("click", async function (e) {
 
     // گرفتن main داشبورد
     const dashboardMain = document.getElementById("dashboard-main");
-
     if (!dashboardMain) return;
-
-    // لود کردن صفحه مورد نظر
+    
     try {
         const response = await fetch(address);
-        
         const html = await response.text();
-
         dashboardMain.innerHTML = html;
-  if(address === "pages/explore.html") {
+        if(address === "pages/explore.html") {
             const exploreBox = document.querySelector(".explore-box");
             if(!exploreBox) return;
             const generateExploree = document.getElementById("explore-more");
@@ -147,24 +143,229 @@ exploreBox.addEventListener("click", function(e) {
 });
 
         }
-        
 
-        // حذف active از تمام لینک‌های سایدبار
+        let imageBox;
+        const chooseImageInput = dashboardMain.querySelector("#fileInput");
+        const chooseImageContainer = dashboardMain.querySelector(".upload-image-container");
+        const extractContainer = dashboardMain.querySelector(".extract-upload");
+        const extractResultContainer = dashboardMain.querySelector(".extract-result");
+        const extractResultColorsBox = dashboardMain.querySelector(".extraction-colors");
+        const extractResultColorsSpan = dashboardMain.querySelector("#quantOfExtracted");
+        const image = dashboardMain.querySelector("#previewImg");
+        const extractBtn = dashboardMain.querySelector("#extract-colors-btn");
+        const quantBtns = document.querySelectorAll(".quant-btn");
+        imageBox = image;
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        let colorCount = 8;
+
+         if(chooseImageInput) {
+            chooseImageInput.addEventListener("change", function() {
+            const file = chooseImageInput.files[0];
+            if(!file) return;
+            const imageUrl = URL.createObjectURL(file);
+            imageBox.src = imageUrl;
+            chooseImageContainer.style.display = "none";
+            extractResultContainer.style.display = "none"
+            extractContainer.style.display = "flex";
+            })
+         }
+         quantBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+        quantBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const btnId = Number(btn.dataset.count);
+        colorCount = btnId;
+        console.log(colorCount);
+    });
+          });
+         extractBtn.addEventListener("click", function() {
+            extractContainer.style.display = "none";
+            chooseImageContainer.style.display = "none";
+            extractResultContainer.style.display = "flex"
+            extractColors();
+          })
+function extractColors() {
+    if (!imageBox.src || !imageBox.complete || imageBox.naturalWidth === 0) return;
+    canvas.width = 100;
+    canvas.height = 100;
+
+    // Draw the entire image
+    ctx.drawImage(imageBox, 0, 0, 100, 100);
+
+    const imageData = ctx.getImageData(
+        0, 0, 100, 100
+    );
+
+    const pixels = imageData.data;
+
+    // Extract colors using K-Means
+    const finalColors = getKMeansColors(
+        pixels,
+        colorCount
+    );
+    createExtractedColorCards(finalColors);
+}
+function getKMeansColors(pixels, k) {
+
+    const points = [];
+
+    // Collect RGB pixels
+    for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] < 128) continue;
+
+        points.push([
+            pixels[i],
+            pixels[i + 1],
+            pixels[i + 2]
+        ]);
+    }
+
+    if (points.length === 0) return [];
+
+    k = Math.min(k, points.length);
+
+    // Initialize centroids using K-Means++
+    const centroids = [
+        [...points[Math.floor(Math.random() * points.length)]]
+    ];
+
+    while (centroids.length < k) {
+
+        const distances = points.map(point => {
+            let minDistance = Infinity;
+
+            centroids.forEach(center => {
+                const distance =
+                    (point[0] - center[0]) ** 2 +
+                    (point[1] - center[1]) ** 2 +
+                    (point[2] - center[2]) ** 2;
+
+                minDistance = Math.min(minDistance, distance);
+            });
+
+            return minDistance;
+        });
+
+        const total = distances.reduce((a, b) => a + b, 0);
+
+        if (total === 0) break;
+
+        let random = Math.random() * total;
+
+        for (let i = 0; i < points.length; i++) {
+            random -= distances[i];
+
+            if (random <= 0) {
+                centroids.push([...points[i]]);
+                break;
+            }
+        }
+    }
+
+    // Run K-Means iterations
+    let clusters = [];
+
+    for (let iteration = 0; iteration < 15; iteration++) {
+
+        clusters = Array.from(
+            { length: centroids.length },
+            () => []
+        );
+
+        points.forEach(point => {
+
+            let nearest = 0;
+            let minDistance = Infinity;
+
+            centroids.forEach((center, index) => {
+
+                const distance =
+                    (point[0] - center[0]) ** 2 +
+                    (point[1] - center[1]) ** 2 +
+                    (point[2] - center[2]) ** 2;
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    nearest = index;
+                }
+            });
+
+            clusters[nearest].push(point);
+        });
+
+        clusters.forEach((cluster, index) => {
+
+            if (cluster.length === 0) return;
+
+            const total = cluster.reduce(
+                (sum, point) => [
+                    sum[0] + point[0],
+                    sum[1] + point[1],
+                    sum[2] + point[2]
+                ],
+                [0, 0, 0]
+            );
+
+            centroids[index] = total.map(
+                value => value / cluster.length
+            );
+        });
+    }
+
+    // Sort clusters by size
+    return clusters
+        .filter(cluster => cluster.length > 0)
+        .sort((a, b) => b.length - a.length)
+        .map(cluster => {
+
+            const center = centroids[clusters.indexOf(cluster)];
+
+            return "#" + center.map(value =>
+                Math.round(value)
+                    .toString(16)
+                    .padStart(2, "0")
+            ).join("");
+        })
+        .slice(0, k);
+}
+function createExtractedColorCards(colors) {
+     const extractResultColorsSpan = dashboardMain.querySelector("#quantOfExtracted");
+     const extractResultColorsBox = dashboardMain.querySelector(".extraction-colors");
+     if(!extractResultColorsBox) return;
+    extractResultColorsBox.innerHTML = "";
+
+    colors.forEach(function(color) {
+        const card = document.createElement("div");
+        card.classList.add("extraction-one-palette");
+
+        card.style.backgroundColor = color;
+
+        card.innerHTML = `
+            <span>${color}</span>
+            <i class="fa-regular fa-copy" data-id="${color}"></i>
+        `;
+
+        extractResultColorsBox.appendChild(card);
+    });
+
+    extractResultColorsSpan.textContent = colors.length;
+}
+
+
 document.querySelectorAll("[data-side]").forEach(function(item) {
     item.classList.remove("active");
 });
-// پیدا کردن لینک سایدبار مطابق آدرس فایل
 const sideLink = document.querySelector(`[data-file="${address}"]`);
-// فعال کردن لینک مربوطه
-
 if (sideLink) {
     sideLink.classList.add("active");
 }
 
-    } catch (err) {
+ } catch (err) {
         console.error(err);
         dashboardMain.innerHTML = "<p>Page not found!</p>";
-    }
+ }
 
 });
 //dashboard side
@@ -748,52 +949,4 @@ function getColorGroup(hex) {
     return "Red";
 }
 
-function extractColors(count) {
 
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-
-    canvas.width = imageUpload.naturalWidth;
-    canvas.height = imageUpload.naturalHeight;
-
-    ctx.drawImage(imageUpload, 0, 0);
-
-    const imageData = ctx.getImageData(
-        0, 0,
-        canvas.width,
-        canvas.height
-    );
-
-    const pixels = imageData.data;
-    const colors = {};
-
-    for (let i = 0; i < pixels.length; i += 4) {
-
-        const r = pixels[i];
-        const g = pixels[i + 1];
-        const b = pixels[i + 2];
-        const a = pixels[i + 3];
-
-        if (a < 128) continue;
-
-        // گروه‌بندی رنگ‌ها
-        const red = Math.round(r / 32) * 32;
-        const green = Math.round(g / 32) * 32;
-        const blue = Math.round(b / 32) * 32;
-
-        const key = `rgb(${red}, ${green}, ${blue})`;
-
-        colors[key] = (colors[key] || 0) + 1;
-    }
-
-   return Object.entries(colors)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, count)
-    .map(color => {
-        const [r, g, b] = color[0].match(/\d+/g).map(Number);
-
-        return "#" + [r, g, b]
-            .map(value => value.toString(16).padStart(2, "0"))
-            .join("");
-    });
-}

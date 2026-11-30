@@ -1237,6 +1237,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 1rem;
 }
 .extraction-head i {
     width: 55px;
@@ -1247,7 +1248,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
 }
 .extracttion-title {
     display: flex;
@@ -1270,36 +1271,34 @@ header {
     margin: 1rem auto;
     display: flex;
     flex-direction: column;
-    padding: 8px;
     box-shadow: 0 0 2px rgb(0, 0, 0, 0.1);
 }
 .extraction-quant {
     width: 200px;
-    height: 40px;
+    height: 50px;
     border-radius: 30px;
     border: none;
-    background-color: #decbff;
+    background-color: #ece0ff;
     color: var(--light-purple);
     font-size: 1.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 600;
+    margin: 10px;
 }
 .extraction-quant span {
     margin-right: 4px;
 }
 .extraction-colors {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4px;
     margin: 8px auto;
-    gap: 13px;
 }
 .extraction-one-palette {
-    width: 100px;
-    height: 300px;
-    background-color: #DD2493;
+    width: 180px;
+    height: 180px;
     border-radius: 15px;
     display: flex;
     flex-direction: column;
@@ -1307,6 +1306,7 @@ header {
     justify-content: end;
     padding: 0.7rem;
     position: relative;
+    margin: 6px 0;
 }
 .extraction-one-palette i {
     font-size: 1.4rem;
@@ -1314,8 +1314,11 @@ header {
 }
 .extraction-one-palette span {
     position: absolute;
-    top: 1rem;
+    top: 1.2rem;
     left: 50%;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: rgb(233, 230, 230);
     transform: translateX(-50%);
 }
 .palette-details {
