@@ -256,7 +256,7 @@ header {
     font-size: 1.5rem;
 }
 .navbar i {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     margin-right: 6px;
 }
 .navbar a {
@@ -265,7 +265,7 @@ header {
     width: 100%;
     height: 60px;
     padding: 1.2rem 1rem;
-    font-size: 1.2rem;
+    font-size: 1.03rem;
     color: var(--purple);
     border-bottom: 1px solid rgb(0, 0, 0, 0.09);
     transition: 0.4s;
@@ -273,7 +273,7 @@ header {
     transform: translateX(-3px);
 }
 .dashHide {
-    display: none;
+    display: block;
 }
 .navbar.active {
     width: 270px;
@@ -386,6 +386,7 @@ header {
      background-color: #e5d5ff;
 
 }
+
 .search #searchInput {
     width: 85%;
     height: 100%;
@@ -485,7 +486,6 @@ header {
 }
 .slider {
     width: 100%;
-    max-width: 1400px;
     height: 480px;
     position: relative;
     padding: 4px;
@@ -517,13 +517,11 @@ header {
     display: flex;
     align-items: center;
     scrollbar-width: none;
-    flex-shrink: 0;
     padding: 0.8rem 0.6rem;
     transition: all 0.4s ease;
 }
 .trend-cart {
     width: 360px;
-    max-width: 500px;
     height: 100%;
     max-height: 500px;
     flex-shrink: 0;
@@ -615,7 +613,6 @@ header {
 }
 .tool-cart {
     width: 100%;
-    max-width: 600px;
     height: 100px;
     border-radius: 10px;
     background-color: #9052fa;
@@ -642,6 +639,7 @@ header {
     height: auto;
     min-height: 600px;
     margin-top: 1rem;
+    margin-bottom: 120px;
     position: relative;
     top: 0;
     left: 50%;
@@ -791,9 +789,9 @@ header {
 }
 .dashboard-sidebar a {
     width: 100%;
-    height: 60px;
+    height: 57px;
     padding: 0.8rem 1rem;
-    font-size: 1.2rem;
+    font-size: 1.08rem;
     border-bottom: 1px solid rgb(0, 0, 0, 0.1);
     text-decoration: none;
     cursor: pointer;
@@ -806,7 +804,7 @@ header {
 }
 .dashboard-sidebar i {
     margin-right: 8px;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 .dashboard-sidebar a.active {
     background-color: var(--light-purple);
@@ -1189,11 +1187,21 @@ header {
     display: flex;
     width: 100%;
     max-width: 700px;
-    gap: 0.6rem;
+    gap: 0.5rem;
     margin: 0.8rem auto;
 }
+.extraction-para {
+    padding: 0 1rem 1rem 1rem;
+    border-bottom: 1px solid rgb(0, 0, 0, 0.2);
+}
+.extraction-para p {
+    font-size: 1rem;
+    color: rgb(51, 51, 51);
+    font-weight: 500;
+}
+
 .quant-btns button {
-    width: 60px;
+    width: 50px;
     height: 50px;
     border-radius: 10px;
     background-color: #ffffff;
@@ -1260,7 +1268,8 @@ header {
     color: var(--light-purple);
 }
 .extracttion-title p {
-    color: rgb(48, 47, 47);
+    font-size: 1.1rem;
+    font-weight: 500;
 }
 .extraction-palettes {
     width: 100%;
@@ -1298,19 +1307,23 @@ header {
 }
 .extraction-one-palette {
     width: 180px;
-    height: 180px;
-    border-radius: 15px;
+    height: 220px;
+    border-radius: 5px;
     display: flex;
     flex-direction: column;
     align-items: end;
     justify-content: end;
     padding: 0.7rem;
     position: relative;
-    margin: 6px 0;
+    margin: 3px 0;
+    box-shadow: -1px 1px 6px rgb(182, 181, 181);
 }
 .extraction-one-palette i {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
+    font-weight: 100;
     cursor: pointer;
+    color: whitesmoke;
+    margin: 6px;
 }
 .extraction-one-palette span {
     position: absolute;
@@ -1351,7 +1364,7 @@ header {
     width: 100%;
     max-width: 600px;
     height: auto;
-    max-height: 80dvh;
+    min-height: 600px;
     display: flex;
     flex-direction: column;
     margin: 0.5rem 0;
@@ -1360,12 +1373,13 @@ header {
 }
 .details-color{
     width: 100%;
-    height: 220px;
+    height: 180px;
     border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1rem 0;
+    margin: 1px 0;
 
 }
 .details-color span {
@@ -1399,6 +1413,261 @@ header {
     margin-right: 6px;
     font-size: 1.3rem;
 }
+footer {
+    width: 100%;
+    height: auto;
+    background-color: #e9e9e9;
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem;
+}
+.foot {
+    display: flex;
+    flex-direction: column;
+}
+.foot-head {
+    display: flex;
+    align-items: center;
+}
+.foot-head img {
+    width: 60px;
+}
+.foot-para p {
+    width: 360px;
+    height: auto;
+    font-size: 1.2rem;
+    color: rgb(54, 54, 54);
+}
+.foot-support {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px auto;
+}
+.foot-support a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.foot-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.foot-email-box {
+    width: 100%;
+    margin: 1rem auto;
+}
+
+.foot-email {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+}
+.foot-email input {
+    width: 270px;
+    height: 50px;
+    border-radius: 8px;
+    outline: none;
+    padding: 1rem;
+    border: none;
+    font-size: 1.1rem;
+}
+.foot-email button {
+    width: 100px;
+    height: 50px;
+    border: 1px solid var(--purple);
+    background-color: var(--light-purple);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: white;
+    letter-spacing: 1.4px;
+}
+.foot-follow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.foot-follow img {
+    width: 28px;
+    cursor: pointer;
+    margin: 0 7px;
+}
+.copyright {
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d3baff;
+    padding: 6px;
+    border-radius: 7px;
+    cursor: default;
+    margin: 7px auto;
+}
+.copyright p {
+    font-weight: 500;
+    margin: 10px auto;
+}
+#colorToolsSec {
+    width: 100%;
+    height: auto;position: relative;
+}
+.colorPickerContainer {
+   width: 100%;
+   height: auto;
+   display: flex;
+   padding: 0 14px;
+   flex-direction: column;
+}
+.picker-head {
+    width: 100%;
+    padding: 7px;
+    border-radius: 6px;
+    background-color: #edeeec;
+}
+.colorPickerContainer>p {
+    margin-top: 15px;
+    margin-left: 10px;
+    margin-right: 10px;
+    cursor: default;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+.picker-preview {
+   background-color: #eaebeb;
+   border-radius: 10px;
+   height: 370px;
+   width: 100%;
+   margin: 6px auto;
+   display: flex;
+   flex-direction: column;
+   padding: 6px;
+}
+.picker-preview h3 {
+    margin-bottom: 5px;
+}
+.show-color-pick {
+    width: 100%;
+    height: 200px;
+    background-color: rgb(231, 17, 17);
+    border-radius: 14px;
+    margin: 3px 0;
+}
+.value-colors-pick {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    padding: 7px;
+}
+.code-color-pick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.code-color-pick span {
+    font-size: 1.14rem;
+    color: rgb(59, 59, 59);
+    cursor: default;
+}
+.code-color-pick i {
+    margin-left: 11px;
+    cursor: pointer;
+    color: rgb(61, 61, 61);
+}
+.picker-shades {
+    width: 100%;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    grid-column: 7px;
+    margin-top: 10px;
+}
+.one-picker-shade {
+    height: 110px;
+    flex: 1;
+    flex-shrink: 0;
+    background-color: #b387ff;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.one-picker-shade span {
+    transform: rotate(-90deg);
+    font-size: 1rem;
+    font-weight: 500;
+}
+.choosePick {
+    width: 100%;
+    height: 65px;
+    border-radius: 15px;
+    background-color: inherit;
+    border: 2px solid var(--light-purple);
+    color: var(--light-purple);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+.choosePick i {
+    margin-right: 9px;
+}
+
+.save-pick {
+    background-color: var(--light-purple);
+    color: whitesmoke;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

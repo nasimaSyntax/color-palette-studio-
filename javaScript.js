@@ -58,6 +58,7 @@ formBtns.forEach((btn) => {
         document.getElementById(clicked).classList.add("active");
     });
 })
+
 const originalPage = document.getElementById("original-page");
 let imageUpload;
 document.addEventListener("click", async function (e) {
@@ -65,6 +66,7 @@ document.addEventListener("click", async function (e) {
     if (!link) return;
     e.preventDefault();
     const address = link.dataset.add;
+    history.pushState(null, "", `?page=${address}`);
     if (!document.getElementById("dashboard-main")) {
         try {
             const response = await fetch("pages/dashboard.html");
@@ -87,7 +89,6 @@ document.addEventListener("click", async function (e) {
     // گرفتن main داشبورد
     const dashboardMain = document.getElementById("dashboard-main");
     if (!dashboardMain) return;
-    
     try {
         const response = await fetch(address);
         const html = await response.text();
@@ -149,18 +150,15 @@ exploreBox.addEventListener("click", function(e) {
         const chooseImageContainer = dashboardMain.querySelector(".upload-image-container");
         const extractContainer = dashboardMain.querySelector(".extract-upload");
         const extractResultContainer = dashboardMain.querySelector(".extract-result");
-        const extractResultColorsBox = dashboardMain.querySelector(".extraction-colors");
-        const extractResultColorsSpan = dashboardMain.querySelector("#quantOfExtracted");
         const image = dashboardMain.querySelector("#previewImg");
         const extractBtn = dashboardMain.querySelector("#extract-colors-btn");
-        const quantBtns = document.querySelectorAll(".quant-btn");
+        const quantBtns = dashboardMain.querySelectorAll(".quant-btn");
         imageBox = image;
-
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
-        let colorCount = 8;
+        let colorCount = 10;
 
-         if(chooseImageInput) {
+        if(chooseImageInput) {
             chooseImageInput.addEventListener("change", function() {
             const file = chooseImageInput.files[0];
             if(!file) return;
@@ -170,22 +168,26 @@ exploreBox.addEventListener("click", function(e) {
             extractResultContainer.style.display = "none"
             extractContainer.style.display = "flex";
             })
-         }
-         quantBtns.forEach(function(btn) {
-    btn.addEventListener("click", function() {
-        quantBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const btnId = Number(btn.dataset.count);
-        colorCount = btnId;
-        console.log(colorCount);
-    });
+        }
+        if(quantBtns) {
+            quantBtns.forEach(function(btn) {
+            btn.addEventListener("click", function() {
+            quantBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const btnId = Number(btn.dataset.count);
+            colorCount = btnId;
+            console.log(colorCount);
+             });
           });
-         extractBtn.addEventListener("click", function() {
+        }
+        if(extractBtn) {
+            extractBtn.addEventListener("click", function() {
             extractContainer.style.display = "none";
             chooseImageContainer.style.display = "none";
             extractResultContainer.style.display = "flex"
             extractColors();
-          })
+          });
+        }
 function extractColors() {
     if (!imageBox.src || !imageBox.complete || imageBox.naturalWidth === 0) return;
     canvas.width = 100;
@@ -383,6 +385,8 @@ document.addEventListener("click", async function(e) {
     if (!dashboardMain) return;
     const dataValue = clicked.dataset.side;
     const file = clicked.dataset.file;
+        history.pushState(null, "", `?page=${file}`);
+
     // Active link
     document.querySelectorAll("[data-side]").forEach(item => {
         item.classList.remove("active");
@@ -396,6 +400,7 @@ document.addEventListener("click", async function(e) {
         }
         const html = await response.text();
         dashboardMain.innerHTML = html;
+        
         if(file === "pages/explore.html") {
             const exploreBox = document.querySelector(".explore-box");
             if(!exploreBox) return;
@@ -455,10 +460,6 @@ document.addEventListener("click", async function(e) {
 });
 
         }
-
-
-
-
         } catch (err) {
           console.error(err);
           dashboardMain.innerHTML = "<p>Page not found!</p>";
