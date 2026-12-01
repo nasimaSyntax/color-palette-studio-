@@ -5,28 +5,29 @@
             <p>Pick and explore your favorite colors</p>
         </div>
         <div class="picker-preview">
+            <input type="color" id="colorPickInput" hidden>
             <h3>Selected Color</h3>
-            <input type="color" id="colorPickInput" class="picker-preview">
+            <div class="show-color-pick"></div>
             <h3>Color Values</h3>
             <div class="value-colors-pick">
                 <div class="code-color-pick">
                     <span>HEX</span>
                     <div class="code-pick-icon">
-                        <span>#fede32</span>
+                        <span id="pickHex">#7f3fee</span>
                         <i class="fa-regular fa-copy"></i>
                     </div>
                 </div>
                 <div class="code-color-pick">
                     <span>RGB</span>
                     <div class="code-pick-icon">
-                        <span>#fede32</span>
+                        <span id="pickRgb">(127, 63, 238)</span>
                         <i class="fa-regular fa-copy"></i>
                     </div>
                 </div>
                 <div class="code-color-pick">
                     <span>HSL</span>
                     <div class="code-pick-icon">
-                        <span>#fede32</span>
+                        <span id="pickHsl">(259, 83%, 59%)</span>
                         <i class="fa-regular fa-copy"></i>
                     </div>
                 </div>
@@ -34,18 +35,91 @@
          </div>
          <h3>Shades and Tints</h3>
          <div class="picker-shades">
-             <div class="one-picker-shade"><span>#fe4de3</span></div>
-             <div class="one-picker-shade"><span>#fe4de3</span></div>
-             <div class="one-picker-shade"><span>#fe4de3</span></div>
-             <div class="one-picker-shade"><span>#fe4de3</span></div>
-             <div class="one-picker-shade"><span>#fe4de3</span></div>
-             <div class="one-picker-shade"><span>#fe4de3</span></div>
+             
          </div>
           <p>Click on choose color button and pick your own color</p>
           <label for="colorPickInput" class="choosePick"><i class="fa-regular fa-plus"></i> Choose Color</label>
           <button type="button" class="choosePick save-pick"><i class="fa-regular fa-bookmark"></i>Save to my palette</button>
    </div>
    <div class="gradient-maker">
-      
+       <div class="gradient-tool-head">
+          <h2>Gradient colors</h2>
+          <p>Create your own beautiful gradient</p>
+       </div>
+       <div class="color-container">
+          <div class="one-gradeint-color-box">
+            <p>Color<span id="colorBoxNumber">1</span></p>
+            <div class="color-box">
+               <label for="color1"><i class="fa-solid fa-eye-dropper"></i></label>
+               <input type="color" value="#ff8000" hidden id="color1">
+            </div>
+            <span id="color-box1-hex">#fe3fde</span>
+          </div>
+       </div>
+       <div class="gradient-type">
+          <h4>Gradient Type</h4>
+          <div class="custom-select">
+             <div class="select-btn">
+                <span id="sectedOption">Linear</span>
+                <i class="fa-solid fa-chevron-down"></i>
+             </div>
+             <div class="select-options-box">
+                <span class="select-option" data-option="linear">Linear</span>
+                <span class="select-option" data-option="radial">Radial</span>
+                <span class="select-option" data-option="conic">Conic</span>
+             </div>
+          </div>
+       </div>
+       <div class="gradient-direction">
+          <h4>Gradient Direction</h4>
+          <div class="direction-container">
+
+             <div class="linear-direc">
+                <div class="linear-dergree">
+                   <p>Drag to adjist the angle</p>
+                   <div class="linear-dergree-box"><span id="linearAngle">90</span>&deg;</div>
+                </div>
+                <input type="range" min="0" max="360" value="90" class="linear-range">
+             </div>
+             
+             <div class="radial-direc">
+                <p>Radial Shape</p>
+                <div class="radial-shape-btns">
+                  <button type="button" class="radial-shape-btn" id="radialCircle">Circle</button>
+                  <button type="button" class="radial-shape-btn" id="radialEllipse">Ellipse</button>
+                </div>
+                <p>Radial Position</p>
+                <div class="radial-custom-select" id="radialPosition">
+                   <div class="select-btn">
+                     <span id="sectedOption">Center</span>
+                     <i class="fa-solid fa-chevron-down"></i>
+                   </div>
+                   <div class="radial-select-options">
+                      <span class="radial-select-option" data-option="top">Top</span>
+                      <span class="radial-select-option" data-option="top right">Top Right</span>
+                      <span class="radial-select-option" data-option="top left">Top left</span>
+                      <span class="radial-select-option" data-option="bottom">Bottom</span>
+                      <span class="radial-select-option" data-option="bottom right">Bottom Right</span>
+                      <span class="radial-select-option" data-option="bottom left">Bottom Left</span>
+                      <span class="radial-select-option" data-option="center">Center</span>
+                      <span class="radial-select-option" data-option="left">Left</span>
+                      <span class="radial-select-option" data-option="right">Right</span>
+                    </div>
+                </div>
+             </div>
+
+          </div>
+       </div>
+       <div class="gradient-preview-container">
+          <h4>Gradient preview</h4>
+          <div class="gradient-preview-box"></div>
+       </div>
+       <div class="gradient-css-box">
+          <h4>CSS Code</h4>
+          <div class="gradient-css">
+             <div class="css-text">Background: linear gradient ksjhjknfkjsnjnkan nmjq  jnwjkd jknwkbf jnnwfb</div>
+             <button type="button" id="copyGradientCss">Copy CSS</button>
+          </div>
+       </div>
    </div>
 </section>
