@@ -47,7 +47,19 @@
           <p>Create your own beautiful gradient</p>
        </div>
        <div class="color-container">
-          
+          <div class="colorPickGradient">
+             <p>Color 1</p>
+             <input type="color" id="gradientToolInput1" value="#ff8000">
+             <label for="gradientToolInput1"><i class="fa-solid fa-eye-dropper"></i></label>
+             <span id="gradientToolHex1">#ff8000</span>
+          </div>
+          <div class="colorPickGradient">
+             <p>Color 2</p>
+             <input type="color" id="gradientToolInput2" value="#ef2ef5">
+             <label for="gradientToolInput2"><i class="fa-solid fa-eye-dropper"></i></label>
+             <span id="gradientToolHex2">#ef2ef5</span>
+          </div>
+          <button type="button" id="addColorThird"><i class="fa-solid fa-plus"></i><br>Add color</button>
           
        </div>
        <div class="gradient-type">
@@ -55,7 +67,7 @@
           <div class="custom-select">
              <div class="select-btn">
                 <span id="sectedOption">Linear</span>
-                <i class="fa-solid fa-chevron-down"></i>
+                <i class="fa-solid fa-chevron-down option-arrow"></i>
              </div>
              <div class="select-options-box">
                 <span class="select-option" data-option="linear">Linear</span>
@@ -79,14 +91,14 @@
              <div class="radial-direc">
                 <p>Radial Shape</p>
                 <div class="radial-shape-btns">
-                  <button type="button" class="radial-shape-btn" id="radialCircle">Circle</button>
+                  <button type="button" class="radial-shape-btn active" id="radialCircle">Circle</button>
                   <button type="button" class="radial-shape-btn" id="radialEllipse">Ellipse</button>
                 </div>
                 <p>Radial Position</p>
                 <div class="radial-custom-select" id="radialPosition">
                    <div class="select-btn">
-                     <span id="sectedOption">Center</span>
-                     <i class="fa-solid fa-chevron-down"></i>
+                     <span id="radialsectedOption">Center</span>
+                     <i class="fa-solid fa-chevron-down radialSelectIcon"></i>
                    </div>
                    <div class="radial-select-options">
                       <span class="radial-select-option" data-option="top">Top</span>
@@ -111,7 +123,7 @@
        <div class="gradient-css-box">
           <h4>CSS Code</h4>
           <div class="gradient-css">
-             <div class="css-text">Background: linear gradient ksjhjknfkjsnjnkan nmjq  jnwjkd jknwkbf jnnwfb</div>
+             <div class="css-text">Background: linear-gradient(90deg, #ff8000, ##ef2ef5)</div>
              <button type="button" id="copyGradientCss">Copy CSS</button>
           </div>
        </div>
@@ -138,6 +150,6 @@
             </div>
           </div>
        </div>
-       <button type="button" class="gradient-random">Make Random <img src="../color images/click.png" alt="click"></button>
+       <button type="button" class="gradient-random">Make Random <i class="fa-solid fa-hand-pointer"></i></button>
    </div>
 </section>

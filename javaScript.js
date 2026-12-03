@@ -95,6 +95,30 @@ document.addEventListener("click", async function (e) {
         const html = await response.text();
         dashboardMain.innerHTML = html;
         
+        const color1 = dashboardMain.querySelector("#gradientToolInput1");
+        const color2 = dashboardMain.querySelector("#gradientToolInput2");
+        const colorSpan1 = dashboardMain.querySelector("#gradientToolHex1");
+        const colorSpan2 = dashboardMain.querySelector("#gradientToolHex2");
+        const optionClassBtn = dashboardMain.querySelector(".custom-select");
+        const selectOptionsBox = dashboardMain.querySelector(".select-options-box");
+        const selectOption = dashboardMain.querySelectorAll(".select-option");
+        const selectedOption = dashboardMain.querySelector("#sectedOption");
+        const linearDirect = dashboardMain.querySelector(".linear-direc");
+        const radialDirect = dashboardMain.querySelector(".radial-direc");
+        const linearRange = dashboardMain.querySelector(".linear-range");
+        const gradientPreview = dashboardMain.querySelector(".gradient-preview-box");
+        const cssText = dashboardMain.querySelector(".css-text");
+        const linearAngle = dashboardMain.querySelector("#linearAngle");
+        const copyCssCode = dashboardMain.querySelector("#copyGradientCss");
+        const radialCircleBtn = dashboardMain.querySelector("#radialCircle");
+        const radialEllipseBtn = dashboardMain.querySelector("#radialEllipse");
+        const radialShapeBtns = dashboardMain.querySelectorAll(".radial-shape-btn");
+        const radialSelectedSpan = dashboardMain.querySelector("#radialsectedOption");
+        const radialSelectIcon = dashboardMain.querySelector(".radialSelectIcon");
+        const radialSelectOptionBox = dashboardMain.querySelector(".radial-select-options");
+        const radialSelectOption = dashboardMain.querySelectorAll(".radial-select-option");
+
+
         const randomSection = dashboardMain.querySelector(".random-colors-section");
         const gradientSection = dashboardMain.querySelector(".gradient-maker");
         const pickerSection = dashboardMain.querySelector(".colorPickerContainer");
@@ -148,6 +172,104 @@ document.addEventListener("click", async function (e) {
                 randomPalette.style.display = "flex";
                 generateRandomColors();
             });
+let currentGradient = "";
+let selectedType = "linear";
+let selectedAngle = 0;
+let selectedShape = "circle";
+let selectedPos = "center";
+color1.addEventListener("input", function() {
+    colorSpan1.textContent = color1.value;
+    gradientShowPreview();
+})
+color2.addEventListener("input", function() {
+    colorSpan2.textContent = color2.value;
+    gradientShowPreview();
+})
+optionClassBtn.addEventListener("click", function(e) {
+    const arrow = e.target.closest(".option-arrow");
+    selectOptionsBox.classList.toggle("show");
+    const isOpen = selectOptionsBox.style.display = "flex";
+});
+selectOption.forEach(function(option) {
+    option.addEventListener("click", function() {
+        selectedOption.textContent = option.textContent;
+        selectedType = option.dataset.option;
+        selectOptionsBox.style.display = "none";
+        if(selectedType === "linear") {
+           radialDirect.style.display ="none";
+           linearDirect.style.display ="flex";
+        }
+        if(selectedType === "radial") {
+           radialDirect.style.display ="flex";
+           linearDirect.style.display ="none";
+        }
+        /*
+        if(selectedType === "conic") {
+           radialDirect.style.display = "none";
+           linearDirect.style.display = "none";
+        }*/
+       gradientShowPreview();
+    })
+})
+linearRange.addEventListener("input", function() {
+    selectedAngle = linearRange.value;
+    linearAngle.textContent = selectedAngle;
+    gradientShowPreview();
+})
+radialCircleBtn.addEventListener("click", function() {
+    selectedShape = "circle";
+     radialShapeBtns.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+    radialCircleBtn.classList.add("active");
+    gradientShowPreview();
+})
+radialEllipseBtn.addEventListener("click", function() {
+    selectedShape = "ellipse";
+     radialShapeBtns.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+    radialEllipseBtn.classList.add("active");
+    gradientShowPreview();
+})
+radialSelectIcon.addEventListener("click", function(e) {
+   const arrow = e.target.closest(".radialSelectIcon");
+   if(arrow) {
+    radialSelectOptionBox.classList.toggle("show");
+   }
+});
+radialSelectOption.forEach(function(radial) {
+    radial.addEventListener("click", function() {
+        radialSelectedSpan.textContent = radial.textContent;
+        selectedPos = radial.dataset.option;
+        radialSelectOptionBox.classList.remove("show");
+        gradientShowPreview();
+    })
+})
+
+//show preview gradient
+function gradientShowPreview() {
+    let gradient;
+    if(selectedType === "linear") {
+        gradient = `linear-gradient(${selectedAngle}deg, ${color1.value}, ${color2.value})`;
+    }
+     else if (selectedType === "radial") {
+        gradient = `radial-gradient(${selectedShape} at ${selectedPos}, ${color1.value}, ${color2.value})`;
+    } 
+    else if (selectedType === "conic") {
+        gradient = `conic-gradient(from ${selectedAngle}deg, ${color1.value}, ${color2.value})`;
+    }
+    currentGradient = `background: ${gradient}`;
+    gradientPreview.style.background = gradient;
+    cssText.textContent = `background: ${gradient}`;
+}
+copyCssCode.addEventListener("click", function() {
+    navigator.clipboard.writeText(currentGradient);
+    copyCssCode.textContent = "Cpoied!";
+    setTimeout(function() {
+        copyCssCode.textContent = "Copy CSS"
+    }, 4000);
+})
 lockBtn.addEventListener("click", function() {
     if (lockBtn.dataset.value === "off") {
         lockBtn.dataset.value = "on";
@@ -251,7 +373,8 @@ function generateRandomColors() {
     });
 }
 generateRandomColors();
-        }
+
+}
 
         if(address === "pages/explore.html") {
             const exploreBox = document.querySelector(".explore-box");
@@ -534,8 +657,6 @@ function createExtractedColorCards(colors) {
     });
     extractResultColorsSpan.textContent = colors.length;
 }
-
-
 document.querySelectorAll("[data-side]").forEach(function(item) {
     item.classList.remove("active");
 });
@@ -659,14 +780,14 @@ document.addEventListener("click", async function(e) {
 });
 
         }
-                let imageBox;
+        let imageBox;
         const chooseImageInput = dashboardMain.querySelector("#fileInput");
         const chooseImageContainer = dashboardMain.querySelector(".upload-image-container");
         const extractContainer = dashboardMain.querySelector(".extract-upload");
         const extractResultContainer = dashboardMain.querySelector(".extract-result");
         const image = dashboardMain.querySelector("#previewImg");
         const extractBtn = dashboardMain.querySelector("#extract-colors-btn");
-       const extractColorsBox = dashboardMain.querySelector(".extraction-colors");
+        const extractColorsBox = dashboardMain.querySelector(".extraction-colors");
         const quantBtns = dashboardMain.querySelectorAll(".quant-btn");
         imageBox = image;
         const canvas = document.createElement("canvas");
@@ -903,7 +1024,6 @@ let msg ="";
 // HEX / RGB / HSL buttons
 document.addEventListener("click", function(event) {
     const btn = event.target.closest("[data-btn]");
-
     if (btn) {
         document.querySelectorAll("[data-btn]").forEach(function(oneData) {
             oneData.classList.remove("active");
@@ -917,15 +1037,15 @@ document.addEventListener("click", function(event) {
 
         switch (formatBtn) {
             case "hex":
-                generateInput.placeholder = "#ff8000";
+                generateInput.placeholder = "Convert to #ff8000";
                 break;
 
             case "rgb":
-                generateInput.placeholder = "rgb(124, 211, 80)";
+                generateInput.placeholder = "Convert to rgb(124, 211, 80)";
                 break;
 
             case "hsl":
-                generateInput.placeholder = "hsl(100, 50%, 23%)";
+                generateInput.placeholder = "Convert to hsl(100, 50%, 23%)";
                 break;
         }
     }
