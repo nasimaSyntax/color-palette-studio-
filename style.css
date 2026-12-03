@@ -1523,6 +1523,7 @@ footer {
    display: flex;
    padding: 0 14px;
    flex-direction: column;
+   display: none;
 }
 .picker-head {
     width: 100%;
@@ -1645,6 +1646,47 @@ footer {
     color: #7131e0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+.color-container {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    place-items: center;
+    column-gap: 6px;
+   
+    .one-gradeint-color-box {
+        width: 100%;
+        flex: 1;
+        height: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #4c0bb4;
+        button {
+            width: 60%;
+            height: 40px;
+            flex: 1;
+        }
+    }
+    .one-gradeint-color-box .color-box {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+    .color-box label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+    }
+    .color-box input {
+        width: 100%;
+        height: 100px;
+        border-radius: 6px;
+    }
+}
 .gradient-type {
     width: 100%;
     height: auto;
@@ -1652,6 +1694,7 @@ footer {
     border-radius: 5px;
     background-color: var(--opcity-back);
     padding: 9px;
+    margin-top: 3rem;
      
     .custom-select {
         width: 350px;
@@ -1866,6 +1909,130 @@ footer {
         font-size: 1.2rem;
         cursor: pointer;
         margin-top: 15px;
+    }
+}
+.random-colors-section {
+    width: 100%;
+    height: auto;
+    min-height: 600px;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    display: none;
+    .random-head {
+        width: 100%;
+        height: 97px;
+        border-radius: 7px;
+        padding: 1rem;
+        background-color: var(--purple);
+        color: rgb(223, 220, 220);
+    }
+    .random-head h2 {
+        font-weight: 400;
+        cursor: default;
+        line-height: 1.4em;
+    }
+    .random-container {
+        width: 100%;
+        min-height: 500px;
+        height: auto;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid rgb(0, 0, 0, 0.2);
+        margin: 0.7rem 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .random-text {
+       width: 100%;
+       height: auto;
+       padding: 0.7rem;
+       text-align: center;
+       cursor: default;
+    }
+    .random-paragraph {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+    }
+    .random-second-para {
+        font-size: 1.2rem;
+        color: rgb(34, 34, 34);
+    }
+    .gradient-random {
+        width: 300px;
+        height: 60px;
+        border: 1px solid rgb(0, 0, 0, 0.1);
+        border-radius: 30px;
+        font-size: 1.3rem;
+        cursor: pointer;
+        background-color: var(--opcity-back);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 2px 2px 8px rgb(204, 204, 204);
+    }
+    .gradient-random img {
+        width: 45px;
+        height: 45px;
+        margin-left: 6px;
+    }
+    .random-palette {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        display: none;
+    }
+    .fa-lock {
+      display: none;
+      transition: all 0.5s ease;
+    }
+    .random-lock {
+        width: 100%;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .random-lock p {
+        font-weight: 500;
+        color: rgb(59, 59, 59);
+        font-size: 15px;
+    }
+    .random-lock button {
+        width: 70px;
+        height: 38px;
+        border-radius: 4px;
+        background-color: var(--opcity-back);
+        border: 1px solid rgb(0, 0, 0, 0.2);
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.4s ease;
+    }
+    .random-colors-box {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        place-items: center;
+        margin: 10px 0;
+        gap: 3px;
+    }
+    .random-color {
+       width: 100%;
+       height: 240px;
+       border-radius: 2px;
+       background-color: #f52043;
+       display: flex;
+       justify-content: space-between;
+       padding: 9px;
+    }
+    .random-color i {
+        cursor: pointer;
+        font-size: 1.2rem;
     }
 }
 

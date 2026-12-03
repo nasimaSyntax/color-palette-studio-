@@ -65,6 +65,7 @@ document.addEventListener("click", async function (e) {
     const link = e.target.closest("[data-link]");
     if (!link) return;
     e.preventDefault();
+    const linkData = link.dataset.link;
     const address = link.dataset.add;
     history.pushState(null, "", `?page=${address}`);
     if (!document.getElementById("dashboard-main")) {
@@ -93,6 +94,17 @@ document.addEventListener("click", async function (e) {
         const response = await fetch(address);
         const html = await response.text();
         dashboardMain.innerHTML = html;
+        
+        const randomSection = dashboardMain.querySelector(".random-colors-section");
+        const gradientSection = dashboardMain.querySelector(".gradient-maker");
+        const pickerSection = dashboardMain.querySelector(".colorPickerContainer");
+        const gradientChooseColor = dashboardMain.querySelector(".color-container");
+        const randomText = dashboardMain.querySelector(".random-text");
+        const randomPalette = dashboardMain.querySelector(".random-palette");
+        const lockBtn = dashboardMain.querySelector(".lock-btn");
+        const lockIcons = dashboardMain.querySelector(".fa-lock-open");
+        const randomButton = dashboardMain.querySelector(".gradient-random");
+        const randomColorsBox = dashboardMain.querySelector(".random-colors-box");
 
         const pickHEX = dashboardMain.querySelector("#pickHex");
         const pickRGB = dashboardMain.querySelector("#pickRgb");
@@ -115,7 +127,132 @@ document.addEventListener("click", async function (e) {
     </div>
 `).join("");
 });
-        
+        if(address === "pages/color tools.html") {
+            if(linkData === "convert") {
+                 randomSection.style.display = "flex";
+                 gradientSection.style.display = "none";
+                 pickerSection.style.display = "none";
+            }
+            if(linkData === "gradient") {
+                 randomSection.style.display = "none";
+                 gradientSection.style.display = "flex";
+                 pickerSection.style.display = "none";
+            }
+            if(linkData === "picker") {
+                 randomSection.style.display = "none";
+                 gradientSection.style.display = "none";
+                 pickerSection.style.display = "flex";
+            }
+            randomButton.addEventListener("click", function() {
+                randomText.style.display = "none";
+                randomPalette.style.display = "flex";
+                generateRandomColors();
+            });
+lockBtn.addEventListener("click", function() {
+    if (lockBtn.dataset.value === "off") {
+        lockBtn.dataset.value = "on";
+        lockBtn.textContent = "On";
+        lockBtn.style.backgroundColor = "#7131e0";
+        randomColorsBox.querySelectorAll(".random-color").forEach(function(card) {
+            card.querySelector(".lock-second").style.display = "block";
+        });
+
+    } else {
+        lockBtn.dataset.value = "off";
+        lockBtn.textContent = "Off";
+        lockBtn.style.backgroundColor = "#ffffff";
+        randomColorsBox.querySelectorAll(".random-color").forEach(function(card) {
+            card.querySelector(".lock-second").style.display = "none";
+            // آزاد کردن کارت‌ها
+            card.dataset.locked = "false";
+            const icon = card.querySelector(".lock-second");
+            icon.classList.remove("fa-lock");
+            icon.classList.add("fa-lock-open");
+
+        });
+
+    }
+});
+randomColorsBox.addEventListener("click", function(e) {
+    const lockIcon = e.target.closest(".lock-second");
+    if(!lockIcon) return;
+
+    const card = lockIcon.closest(".random-color");
+
+    if(card.dataset.locked === "false") {
+
+        card.dataset.locked = "true";
+        lockIcon.style.color = "black";
+        lockIcon.classList.remove("fa-lock-open");
+        lockIcon.classList.add("fa-lock");
+
+    } else {
+        card.dataset.locked = "false";
+        lockIcon.style.color = "";
+        lockIcon.classList.remove("fa-lock");
+         lockIcon.classList.add("fa-lock-open");
+    }
+
+});
+randomColorsBox.addEventListener("click", function(e) {
+    const copyIcon = e.target.closest(".fa-copy");
+    if(!copyIcon) return;
+    const card = copyIcon.closest(".random-color");
+    const color = card.dataset.id;
+    navigator.clipboard.writeText(color)
+        .then(function() {
+            copyIcon.classList.remove("fa-copy");
+            copyIcon.classList.add("fa-circle-check");
+            setTimeout(function() {
+                copyIcon.classList.remove("fa-circle-check");
+                copyIcon.classList.add("fa-copy");
+            }, 5000);
+
+        })
+        .catch(function(err) {
+            console.error("Copy failed:", err);
+        });
+
+});
+//random colors functon
+function generateRandomColors() {
+    const cards = randomColorsBox.querySelectorAll(".random-color");
+    if(cards.length === 0) {
+        const isLocked = lockBtn.dataset.value === "on";
+        for(let i = 0; i < 6; i++) {
+            const color = "#" + Math.floor(Math.random() * 16777215)
+                .toString(16)
+                .padStart(6, "0");
+            const card = document.createElement("div");
+            card.classList.add("random-color");
+            card.style.backgroundColor = color;
+            card.dataset.id = color;
+            card.dataset.locked = "false";
+            card.innerHTML = `
+                <i class="fa-solid fa-lock-open lock-second"
+                   style="display: ${isLocked ? "block" : "none"}"></i>
+
+                <i class="fa-regular fa-copy"></i>
+            `;
+            randomColorsBox.appendChild(card);
+        }
+        return;
+    }
+    // تغییر رنگ کارت‌های باز
+    cards.forEach(function(card) {
+
+        if(card.dataset.locked === "true") return;
+
+        const color = "#" + Math.floor(Math.random() * 16777215)
+            .toString(16)
+            .padStart(6, "0");
+        card.style.backgroundColor = color;
+        card.dataset.id = color;
+    });
+}
+generateRandomColors();
+        }
+
         if(address === "pages/explore.html") {
             const exploreBox = document.querySelector(".explore-box");
             if(!exploreBox) return;
@@ -176,6 +313,29 @@ exploreBox.addEventListener("click", function(e) {
         const image = dashboardMain.querySelector("#previewImg");
         const extractBtn = dashboardMain.querySelector("#extract-colors-btn");
         const quantBtns = dashboardMain.querySelectorAll(".quant-btn");
+        const extractColorsBox = dashboardMain.querySelector(".extraction-colors");
+        if(extractColorsBox) {
+            document.addEventListener("click", function(e) {
+                const copy = e.target.closest(".fa-copy");
+                if(!copy) return;
+                const card = copy.closest(".extraction-one-palette");
+                const cardId = card.dataset.id;
+                navigator.clipboard.writeText(cardId)
+                .then(function() {
+                copy.classList.remove("fa-copy");
+                copy.classList.add("fa-circle-check");
+               setTimeout(function() {
+                   copy.classList.remove("fa-circle-check");
+                   copy.classList.add("fa-copy");
+                }, 5000);
+
+        })
+        .catch(function(err) {
+            console.error("Copy failed:", err);
+        });
+
+            })
+        }
         imageBox = image;
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
@@ -360,21 +520,18 @@ function createExtractedColorCards(colors) {
      const extractResultColorsBox = dashboardMain.querySelector(".extraction-colors");
      if(!extractResultColorsBox) return;
     extractResultColorsBox.innerHTML = "";
-
     colors.forEach(function(color) {
         const card = document.createElement("div");
         card.classList.add("extraction-one-palette");
-
+        card.dataset.id = color;
         card.style.backgroundColor = color;
 
         card.innerHTML = `
             <span>${color}</span>
-            <i class="fa-regular fa-copy" data-id="${color}"></i>
+            <i class="fa-regular fa-copy"></i>
         `;
-
         extractResultColorsBox.appendChild(card);
     });
-
     extractResultColorsSpan.textContent = colors.length;
 }
 
@@ -386,12 +543,10 @@ const sideLink = document.querySelector(`[data-file="${address}"]`);
 if (sideLink) {
     sideLink.classList.add("active");
 }
-
  } catch (err) {
         console.error(err);
         dashboardMain.innerHTML = "<p>Page not found!</p>";
  }
-
 });
 //dashboard side
 let exploreDeta =[];
@@ -511,11 +666,34 @@ document.addEventListener("click", async function(e) {
         const extractResultContainer = dashboardMain.querySelector(".extract-result");
         const image = dashboardMain.querySelector("#previewImg");
         const extractBtn = dashboardMain.querySelector("#extract-colors-btn");
+       const extractColorsBox = dashboardMain.querySelector(".extraction-colors");
         const quantBtns = dashboardMain.querySelectorAll(".quant-btn");
         imageBox = image;
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
         let colorCount = 10;
+        if(extractColorsBox) {
+            document.addEventListener("click", function(e) {
+                const copy = e.target.closest(".fa-copy");
+                if(!copy) return;
+                const card = copy.closest(".extraction-one-palette");
+                const cardId = card.dataset.id;
+                navigator.clipboard.writeText(cardId)
+                .then(function() {
+                copy.classList.remove("fa-copy");
+                copy.classList.add("fa-circle-check");
+               setTimeout(function() {
+                   copy.classList.remove("fa-circle-check");
+                   copy.classList.add("fa-copy");
+                }, 5000);
+
+        })
+        .catch(function(err) {
+            console.error("Copy failed:", err);
+        });
+
+            })
+        }
 
         if(chooseImageInput) {
             chooseImageInput.addEventListener("change", function() {
@@ -700,12 +878,12 @@ function createExtractedColorCards(colors) {
     colors.forEach(function(color) {
         const card = document.createElement("div");
         card.classList.add("extraction-one-palette");
-
+        card.dataset.id = color;
         card.style.backgroundColor = color;
 
         card.innerHTML = `
             <span>${color}</span>
-            <i class="fa-regular fa-copy" data-id="${color}"></i>
+            <i class="fa-regular fa-copy"></i>
         `;
 
         extractResultColorsBox.appendChild(card);
