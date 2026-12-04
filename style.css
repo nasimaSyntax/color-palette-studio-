@@ -1706,7 +1706,7 @@ footer {
     margin-top: 1rem;
      
     .custom-select {
-        width: 350px;
+        width: 100%;
         height: auto;
         position: relative;
         display: flex;
