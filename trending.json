@@ -1,15 +1,15 @@
 [
-     {
-        "id": 1,
-        "name": "Nature",
-        "like": 1021,
-        "colors": ["#386641", "#6a994e", "#a7c957"]
-    },
     {
-        "id": 2,
+        "id": 1,
         "name": "Ocean",
         "like": 700,
         "colors": ["#003049", "#669bbc", "#a8dadc"]
+    },
+    {
+        "id": 2,
+        "name": "Nature",
+        "like": 1021,
+        "colors": ["#386641", "#6a994e", "#a7c957"]
     },
     {
         "id": 3,

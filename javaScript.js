@@ -79,6 +79,7 @@ document.addEventListener("click", async function (e) {
             const html = await response.text();
 
             originalPage.innerHTML = html;
+            window.scrollTo(0, 0);
 
         } catch (err) {
             console.error(err);
@@ -94,7 +95,20 @@ document.addEventListener("click", async function (e) {
         const response = await fetch(address);
         const html = await response.text();
         dashboardMain.innerHTML = html;
-        
+
+         
+        const policy = document.querySelector(".policy");
+        const contactUs = document.querySelector(".contact-us");
+        if(linkData === "policy") {
+           policy.style.display = "flex";
+           contactUs.style.display = "none";
+
+        }
+        if(linkData === "contact") {
+           policy.style.display = "none";
+           contactUs.style.display = "flex";
+
+        }
         const color1 = dashboardMain.querySelector("#gradientToolInput1");
         const color2 = dashboardMain.querySelector("#gradientToolInput2");
         const colorSpan1 = dashboardMain.querySelector("#gradientToolHex1");
@@ -265,7 +279,7 @@ function gradientShowPreview() {
 }
 copyCssCode.addEventListener("click", function() {
     navigator.clipboard.writeText(currentGradient);
-    copyCssCode.textContent = "Cpoied!";
+    copyCssCode.textContent = "Copied!";
     setTimeout(function() {
         copyCssCode.textContent = "Copy CSS"
     }, 4000);
