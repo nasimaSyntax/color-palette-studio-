@@ -1,26 +1,32 @@
 [
     {
         "id": 1,
-        "name": "Ocean",
+        "name": "Purple Galaxy",
         "like": 700,
-        "colors": ["#003049", "#669bbc", "#a8dadc"]
+        "colors": ["#240046", "#5A189A", "#7B2CBF", "#9D4EDD", "#C77DFF", "#E0AAFF", "#FF70A6"]
     },
     {
         "id": 2,
-        "name": "Nature",
+        "name": "Gummy Bears",
         "like": 1021,
-        "colors": ["#386641", "#6a994e", "#a7c957"]
+        "colors": ["#FF595E", "#FF924C", "#FFCA3A", "#C5E86C", "#52B788", "#4CC9F0", "#B5179E"]
     },
     {
         "id": 3,
-        "name": "Matcha garden",
+        "name": "Ocean Candy",
         "like": 560,
-        "colors": ["#283618", "#dda15e", "#a3b18a"]
+        "colors": ["#03045E", "#0077B6", "#00B4D8", "#48CAE4", "#90E0EF", "#ADE8F4", "#CAF0F8"]
     },
     {
         "id": 4,
         "name": "Cherry blossom",
         "like": 400,
-        "colors": ["#590d22", "#800f2f", "#ff758f"]
+        "colors": ["#590D22", "#800F2F", "#A4133C", "#C9184A", "#FF4D6D", "#FF8FA3", "#FFCCD5"]
+    },
+    {
+        "id": 5,
+        "name": "Garden Bloom",
+        "like": 400,
+        "colors": ["#386641", "#6A994E", "#A7C957", "#DDE5B6", "#F2E8CF", "#E9AFA3", "#BC6C8A"]
     }
 ]

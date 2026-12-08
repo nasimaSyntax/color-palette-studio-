@@ -16,17 +16,17 @@
     },
     {
         "id":2,
-        "name": "Lavender Garden",
+        "name": "Dark Green Forest",
         "category": "garden",
         "author": "nasima",
         "careateDate": "2026-11-25",
         "likes": 1000,
         "colors": [
-            "#2F184B",
-            "#6247AA",
-            "#A06CD5",
-            "#C8B6E2",
-            "#EADCF8"
+            "#0B3324",
+            "#145A3A",
+            "#1F7A4D",
+            "#4C956C",
+            "#86B99A"
         ]
     },
     {
@@ -133,5 +133,14 @@
             "#E76F51",
             "#F4A261"
         ]
+    },
+    {
+        "id":10,
+        "name": "Dark Red",
+        "category": "rose flower",
+        "author": "nasima",
+        "careateDate": "2026-11-25",
+        "likes": 1000,
+        "colors": ["#2B0000", "#4A0000", "#680A0A", "#8B0000", "#A52A2A"]
     }
 ]

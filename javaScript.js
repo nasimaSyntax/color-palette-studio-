@@ -58,7 +58,7 @@ formBtns.forEach((btn) => {
         document.getElementById(clicked).classList.add("active");
     });
 })
-
+//home links
 const originalPage = document.getElementById("original-page");
 let imageUpload;
 document.addEventListener("click", async function (e) {
@@ -683,7 +683,7 @@ if (sideLink) {
         dashboardMain.innerHTML = "<p>Page not found!</p>";
  }
 });
-//dashboard side
+//dashboard links
 let exploreDeta =[];
 document.addEventListener("click", async function(e) {
     const clicked = e.target.closest("[data-side]");
@@ -696,7 +696,9 @@ document.addEventListener("click", async function(e) {
     e.preventDefault();
     const dashboardMain = document.getElementById("dashboard-main");
     if (!dashboardMain) return;
+
     const dataValue = clicked.dataset.side;
+
     const file = clicked.dataset.file;
         history.pushState(null, "", `?page=${file}`);
 
@@ -713,6 +715,15 @@ document.addEventListener("click", async function(e) {
         }
         const html = await response.text();
         dashboardMain.innerHTML = html;
+        
+        window.scrollTo(0, 0);
+         const policy = dashboardMain.querySelector(".policy");
+        const contactUs = dashboardMain.querySelector(".contact-us");
+        if(dataValue === "contact") {
+           policy.style.display = "none";
+           contactUs.style.display = "flex";
+
+        }
 
         const pickHEX = dashboardMain.querySelector("#pickHex");
         const pickRGB = dashboardMain.querySelector("#pickRgb");
@@ -1332,6 +1343,7 @@ track.addEventListener("click", async function(a) {
     const selectTrend = palettesJson.find(
         palette => palette.id === id
     );
+    window.scrollTo(0, 0);
     if (!selectTrend) return;
     const response = await fetch("pages/dashboard.html");
     const dash = await response.text();
@@ -1343,6 +1355,7 @@ track.addEventListener("click", async function(a) {
     dashMain.innerHTML = detail;
     createTrndDetails(selectTrend);
 });
+
 }
 function slider() {
     const trackCards = track.querySelectorAll(".trend-cart");
