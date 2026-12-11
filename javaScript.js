@@ -410,21 +410,16 @@ generateRandomColors();
         return createExploreCart(palette).outerHTML;
     }).join("");
 exploreBox.addEventListener("click", function(e) {
-
     const arrow = e.target.closest(".arrow-explore");
     if (!arrow) return;
-
     const id = arrow.dataset.id;
 
     const selected = data.find(palette => palette.id == id);
     if (!selected) return;
-
     const details = document.createElement("div");
     details.classList.add("palette-details");
-
     details.innerHTML = `
         <h2>${selected.name}</h2>
-
         <div class="exploreColors">
             ${selected.colors.map(color => `
                 <div class="colorBox2" style="background-color: ${color}">
@@ -433,14 +428,13 @@ exploreBox.addEventListener("click", function(e) {
             `).join("")}
         </div>
     `;
-
     exploreBox.innerHTML = "";
     exploreBox.appendChild(details);
 
 });
 });
 
-        }
+}
 
         let imageBox;
         const chooseImageInput = dashboardMain.querySelector("#fileInput");
@@ -893,7 +887,6 @@ function extractColors() {
     createExtractedColorCards(finalColors);
 }
 function getKMeansColors(pixels, k) {
-
     const points = [];
 
     // Collect RGB pixels
@@ -1202,7 +1195,6 @@ function createPalette(shades) {
             dashboardMain.innerHTML = data;
             const gen = document.querySelector(".gen-content");
             if (!gen) return;
-            gen.textContent = "Your generated palette";
             shades.forEach(function(shade) {
                 let colorCode;
                if(formatBtn === "hex") {
@@ -1544,7 +1536,7 @@ function generate5shades(hex) {
 
     let shades = [];
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 8; i++) {
         let factor = i * 0.12;
 
         let newR = Math.round(r + (255 - r) * factor);

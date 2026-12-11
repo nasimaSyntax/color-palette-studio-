@@ -93,8 +93,7 @@
 #loginForm {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    background-color: #f1f6f0;
+    align-items: center;    background-color: #f1f6f0;
     width: 100%;
     height: 600px;
     padding: 0.5rem;
@@ -110,6 +109,9 @@
     align-self: self-start;
     margin-left: 0.3rem;
     margin-top: 1rem;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
     color: var(--light-purple);
 }
 #loginSubmit {
@@ -122,6 +124,7 @@
     flex-direction: column;
     padding: 0.3rem;
     align-items: center;
+    justify-content: center;
     background-color: #f1f6f0;
 }
 .formSubmitng {
@@ -320,7 +323,6 @@ header {
 
 .home-box {
     width: 100%;
-    overflow-x: hidden;
     min-height: 300px;
     height: auto;
     padding: 1rem;
@@ -329,7 +331,6 @@ header {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow-x: hidden;
 }
 .home-tool {
     width: 250px;
@@ -355,8 +356,11 @@ header {
 }
 .searchContainer {
     width: 100%;
+    max-width: 400px;
     height: auto;
     display: flex;
+    align-items: center;
+    justify-content: center;
     flex-direction: column;
     position: relative;
     margin-top: 1rem;
@@ -377,7 +381,7 @@ header {
     font-size: 1.17rem;
     border: 1px solid rgb(0, 0, 0, 0.1);
     transition: all 0.4s ease;
-    z-index: 100;
+    z-index: 300;
     display: none;
 }
 .one-result-search {
@@ -400,6 +404,7 @@ header {
 .search #searchInput {
     width: 85%;
     height: 100%;
+    max-width: 400px;
     border: none;
     outline: none;
         border-radius: 20px;
@@ -533,7 +538,7 @@ header {
 .trend-cart {
     width: 360px;
     height: 100%;
-    max-height: 500px;
+    max-height: 400px;
     flex-shrink: 0;
     margin: 0 0.3rem;
     display: flex;
@@ -604,6 +609,10 @@ header {
     height: auto;
     min-height: 400px;
     margin-top: 1rem;
+     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 .color-tools {
     width: 100%;
@@ -825,7 +834,7 @@ header {
 .generate-palette {
     width: 100%;
     height: auto;
-    min-height: 850px;
+    min-height: 950px;
     position: relative;
     background: radial-gradient(circle at 20% 20%, 
     rgba(99, 102, 241, 0.45),
@@ -906,19 +915,18 @@ header {
 .choose-btn {
     width: 100px;
     height: 50px;
-    border: none;
-    font-size: 1.4rem;
-    background-color: #aa7bfa;
-    border-radius: 5px;
+    border: 1px solid rgb(0, 0, 0, 0.2);
+    font-size: 1.3rem;
+    background-color: inherit;
+    border-radius: 3px;
     cursor: pointer;
 }
 .choose-btn:hover {
     background-color: #aa7bfa;
 }
 .choose-btn.active {
-    border: 2px solid var(--light-purple);
-    background-color: inherit;
-    color: var(--light-purple);
+    background-color: var(--light-purple);
+    color: var(--opcity-back);
 }
   .generate-box>button {
     width: 350px;
@@ -993,9 +1001,9 @@ header {
     width: 180px;
     height: 360px;
     background-color: #fdfdfd;
-    border-radius: 20px;
+    border-radius: 10px;
     display: flex; 
-    box-shadow: 0 0 4px rgb(0, 0, 0, 0.3);
+    border: 1px solid rgb(0, 0, 0, 0.1);
     flex-direction: column;
     margin-top: 10px;
 }
@@ -1171,7 +1179,6 @@ header {
 }
 .self-upload {
     width: 100%;
-    max-width: 800px;
     height: 400px;
     max-width: 500px;
     margin: 0.6rem auto;
@@ -1374,7 +1381,6 @@ header {
 }
 .details-colors {
     width: 100%;
-    max-width: 600px;
     height: auto;
     min-height: 600px;
     display: flex;
@@ -1478,8 +1484,7 @@ footer {
 .foot-email {
     width: 100%;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: start;
     margin-top: 5px;
 }
 .foot-email input {
@@ -1535,10 +1540,17 @@ footer {
    width: 100%;
    height: auto;
    display: flex;
+   align-items: center;
+   justify-content: center;
    padding: 0 14px;
    flex-direction: column;
    display: none;
 }
+.colorPickerContainer h3 {
+    font-size: 1.4rem;
+    margin-top: 5px;
+}
+
 .picker-head {
     width: 100%;
     padding: 7px;
@@ -1600,15 +1612,16 @@ footer {
     align-items: center;
     justify-content: center;
     display: flex;
-    grid-column: 7px;
+    column-gap: 1px;
     margin-top: 10px;
 }
 .one-picker-shade {
+    width: 45px;
     height: 110px;
     flex: 1;
     flex-shrink: 0;
     background-color: #b387ff;
-    border-radius: 3px;
+    border-radius: 2px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -1651,7 +1664,7 @@ footer {
     row-gap: 6px;
 }
 .gradient-tool-head {
-    width: 80%;
+    width: 100%;
     height: auto;
     padding: 0.5rem;
     border-bottom: 1px solid rgb(0, 0, 0, 0.14);
@@ -1940,6 +1953,8 @@ footer {
         height: auto;
         display: flex;
         flex-direction: column;
+        align-items: center;
+        justify-content: center;
         border: 1px solid rgb(0, 0, 0, 0.3);
         padding: 15px;
         margin-top: 8px;
@@ -2210,6 +2225,157 @@ footer {
 .policy-texts p {
     font-size: 1.1rem;
 }
+.top-foot {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+/*tablet*/
+@media (min-width:768px) {
+    .home-btns {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4rem;
+    column-gap: 20px;
+}
+.home-btns button {
+    max-width: 300px;
+    margin: 0;
+    font-size: 1.3rem;
+}
+.slider {
+    width: 100%;
+    max-width: 1400px;
+    height: 400px;
+}
+.palette-info {
+    padding: 5px;
+}
+.trend-cart {
+    width: 300px;
+    height: 100%;
+}
+#viewAllPalette {
+    right: 1.2rem;
+    bottom: 0.3rem;
+}
+.color-tools {
+    width: fit-content;
+}
+.tool-box {
+    display: flex;
+    flex-direction: row;
+    column-gap: 40px;
+    margin-top: 2rem;
+}
+.tool-cart {
+    width: 200px;
+    height: 200px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+#about {
+    min-height: 450px;
+}
+.uploaded-icon {
+    width: 500px;
+    margin-bottom: 1rem;
+}
+.color-quant {
+    width: 500px;
+    padding: 0;
+}
+.Extract {
+    width: 100%;
+    height: 90px;
+}
+.extraction-colors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 6px;
+    margin: 1.5rem auto;
+}
+.extraction-one-palette {
+    width: 230px;
+    height: 230px;
+    border-radius: 1px;
+}
+.color-container .colorPickGradient {
+    width: 230px;
+    height: 200px;
+}
+.gradient-preview-container .gradient-preview-box {
+    height: 350px;
+}
+
+.gradient-css-box .gradient-css button {
+    width: 350px;
+    margin: 1.5rem auto;
+}
+.random-colors-section .random-color {
+       width: 100%;
+       height: 300px;
+}
+.one-picker-shade {
+    width: 90px;
+    height: 260px;
+}
+.choosePick {
+    width: 400px;
+}
+.one-picker-shade span {
+    font-size: 1.2rem;
+    color: rgb(39, 39, 39);
+    cursor: pointer;
+}
+.colorPickerContainer>p {
+    margin-top: 2rem;
+}
+.show-color-pick {
+    width: 700px;
+    height: 200px;
+}
+.details-color{
+    width: 100%;
+    height: 140px;
+}
+.details-color span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    opacity: 70%;
+}
+.explore-cart {
+    width: 240px;
+    height: 360px;
+}
+.shadeCart {
+    width: 100%;
+    height: 100px;
+    border-radius: 1px;
+}
+.input-group {
+    width: 400px;
+}
+.formSubmitng {
+    width: 380px;
+    margin: 1rem 0;
+}
+.top-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+}
+/*decstop and computer*/
+@media (min-width: 1025px) {
+}
+
 
 
 
