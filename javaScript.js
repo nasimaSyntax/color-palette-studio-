@@ -1,4 +1,7 @@
 //index sidebar
+document.addEventListener("DOMContentLoaded", function() {
+    alert("not work more");
+})
 const burgerBtn = document.getElementById("burger");
 const navSlide = document.querySelector(".navbar");
 const closeSide = document.getElementById("closeSide");
